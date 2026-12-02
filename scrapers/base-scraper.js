@@ -120,15 +120,19 @@ class BaseScraper {
    * Main entry point. Never throws — returns [] on failure.
    */
   async run() {
+    this.rawCount = null;
+    this.fatalError = null;
     try {
       await this.launch();
       const raw = await this.scrape();
+      this.rawCount = raw.length;
       logger.info(this.name, `Raw events scraped: ${raw.length}`);
 
       const events = raw.map(e => this.validate(e)).filter(Boolean);
       logger.info(this.name, `Valid events after filtering: ${events.length}`);
       return events;
     } catch (err) {
+      this.fatalError = err.message;
       logger.error(this.name, `Fatal error: ${err.message}`);
       return [];
     } finally {

@@ -27,3 +27,4 @@ scrapers/logs/
 # Build output
 dist/
 build/
+scrape-health.md

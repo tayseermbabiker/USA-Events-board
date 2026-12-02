@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   scrape:
@@ -54,3 +55,31 @@ jobs:
           name: scrape-logs-${{ github.run_number }}
           path: scrapers/logs/
           retention-days: 90
+
+      - name: Alert on failure or broken sources
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          BODY=""
+          if [ "$JOB_STATUS" != "success" ]; then
+            BODY="**The scrape workflow failed** (status: $JOB_STATUS) — events were not refreshed."$'\n\n'
+          fi
+          if [ -f scrape-health.md ]; then
+            BODY="$BODY$(cat scrape-health.md)"$'\n\n'
+          fi
+          if [ -z "$BODY" ]; then
+            echo "Scrape healthy — no alert."
+            exit 0
+          fi
+          BODY="${BODY}Run log: $RUN_URL"
+          gh label create scraper-alert --color D93F0B --description "Automated scrape health alerts" 2>/dev/null || true
+          N=$(gh issue list --label scraper-alert --state open --json number -q '.[0].number')
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body "$BODY"
+          else
+            gh issue create --title "Scraper alert: sources need attention" --label scraper-alert --body "$BODY"
+          fi
