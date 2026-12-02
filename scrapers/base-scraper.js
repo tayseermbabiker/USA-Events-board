@@ -68,6 +68,11 @@ class BaseScraper {
    * Returns null if required fields are missing.
    */
   validate(evt) {
+    // Guard against navigation/accessibility labels scraped as titles
+    if (evt.title && /^(breadcrumbs?|navigation|main menu|menu|home|events?|search|share)$/i.test(evt.title.trim())) {
+      logger.warn(this.name, `Skipping event with placeholder title "${evt.title}" (${evt.registration_url || ''})`);
+      return null;
+    }
     if (!evt.title || !evt.source || !evt.source_event_id) {
       logger.warn(this.name, `Skipping event missing required fields: ${evt.title || '(no title)'}`);
       return null;
@@ -91,7 +96,9 @@ class BaseScraper {
     }
 
     const normalizedCity = config.cityAliases?.[evt.city] || evt.city;
-    const city = config.validCities.includes(normalizedCity) ? normalizedCity : null;
+    // Keep the event's real city even if it's not one of our target cities (e.g. Pri-Med Phoenix).
+    // City filters/pages stay limited to validCities; Airtable `city` is free text so this is safe.
+    const city = normalizedCity ? String(normalizedCity).trim() || null : null;
     const industry = config.validIndustries.includes(evt.industry) ? evt.industry : null;
     if (!industry) {
       logger.warn(this.name, `Skipping unclassified event: ${evt.title}`);
@@ -121,11 +128,14 @@ class BaseScraper {
    */
   async run() {
     this.rawCount = null;
+    this.foundCount = undefined;
     this.fatalError = null;
     try {
       await this.launch();
       const raw = await this.scrape();
-      this.rawCount = raw.length;
+      // Scrapers that filter inside scrape() can set this.foundCount = items seen on the page,
+      // so 'nothing upcoming right now' isn't reported as a broken page.
+      this.rawCount = typeof this.foundCount === 'number' ? Math.max(this.foundCount, raw.length) : raw.length;
       logger.info(this.name, `Raw events scraped: ${raw.length}`);
 
       const events = raw.map(e => this.validate(e)).filter(Boolean);

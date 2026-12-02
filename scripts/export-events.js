@@ -2,6 +2,7 @@
 const Airtable = require('airtable');
 const fs = require('fs');
 const path = require('path');
+const { normalizeIndustry, isCme, isAi, eventSlug } = require('../lib/categories');
 
 async function exportEvents() {
   const base = new Airtable({ apiKey: process.env.AIRTABLE_API_KEY })
@@ -18,7 +19,9 @@ async function exportEvents() {
     })
     .all();
 
-  const events = records.map(r => ({
+  const events = records.map(r => {
+    const rawIndustry = r.get('industry');
+    const ev = {
     id: r.id,
     title: r.get('title'),
     description: r.get('description'),
@@ -28,13 +31,25 @@ async function exportEvents() {
     venue_address: r.get('venue_address'),
     city: r.get('city'),
     organizer: r.get('organizer'),
-    industry: r.get('industry'),
+    industry: normalizeIndustry(rawIndustry) || 'General',
     is_free: r.get('is_free') || false,
     registration_url: r.get('registration_url'),
     image_url: r.get('image_url'),
     source: r.get('source'),
     is_user_submitted: r.get('is_user_submitted') || false,
-  }));
+    };
+    ev.cme = isCme(ev);
+    ev.ai = isAi(ev, rawIndustry);
+    ev.slug = eventSlug(ev);
+    return ev;
+  });
+
+  // Make slugs unique (same name + year twice): append the start date
+  const seen = new Map();
+  for (const ev of events) {
+    if (seen.has(ev.slug)) ev.slug = `${ev.slug}-${String(ev.start_date).slice(5, 10)}`;
+    seen.set(ev.slug, true);
+  }
 
   const output = { success: true, events, count: events.length };
 

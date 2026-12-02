@@ -20,7 +20,8 @@ class MilkenScraper extends BaseScraper {
       const seen = new Set();
 
       // Find all links that point to event pages
-      const links = document.querySelectorAll('a[href*="/events/"], a[href*="/node/"]');
+      // Only real event pages live under /events/<slug> — /node/ links are promos (e.g. venue hire)
+      const links = document.querySelectorAll('a[href*="/events/"]');
       for (const link of links) {
         const href = link.href;
         if (seen.has(href)) continue;
@@ -34,7 +35,9 @@ class MilkenScraper extends BaseScraper {
         }
         if (!container) continue;
 
-        const titleEl = container.querySelector('h2, h3, h4');
+        // Skip hidden accessibility headings (e.g. "Breadcrumb") and anything inside <nav>
+        const titleEl = [...container.querySelectorAll('h2, h3, h4')].find(h =>
+          !h.closest('nav') && !/^(breadcrumbs?|navigation|main menu|menu|search|share)$/i.test(h.textContent.trim()));
         const title = titleEl ? titleEl.textContent.trim() : link.textContent.trim();
         if (!title || title.length < 5) continue;
         if (seen.has(title)) continue;
@@ -51,6 +54,7 @@ class MilkenScraper extends BaseScraper {
       return results;
     });
 
+    this.foundCount = rawEvents.length;
     logger.info(this.name, `Found ${rawEvents.length} raw events`);
 
     const events = [];

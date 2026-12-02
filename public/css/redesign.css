@@ -779,3 +779,8 @@ body.cx-page .faq-cta .btn:hover { background: var(--cx-grad); transform: transl
   .cxm-btn:not(.cxm-icon-btn) { grid-column: span 3; }
   .cxm-icon-btn { grid-column: span 2; width: auto; }
 }
+
+/* Footer browse row (SEO landing pages) */
+.cx-footer-browse { margin-bottom: 10px; }
+.cx-footer-browse a, .cx-footer-browse a:first-child { color: rgba(255, 255, 255, 0.85); font-weight: 600; }
+.cx-footer-browse a:hover { color: var(--cx-gold); }

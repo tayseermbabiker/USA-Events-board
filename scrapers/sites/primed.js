@@ -54,8 +54,9 @@ class PriMedScraper extends BaseScraper {
           return {
             h1,
             dateRange: dateMatch?.[0] || null,
-            venue: venueMatch?.[1]?.trim() || null,
-            venueLocation: venueMatch?.[2]?.trim() || null,
+            // the regex can span page labels across lines ("CE / Exhibit Hall / Hotel") - only keep single-line matches
+            venue: venueMatch && !/\n/.test(venueMatch[1]) ? venueMatch[1].trim() : null,
+            venueLocation: venueMatch && !/\n/.test(venueMatch[0]) ? venueMatch[2].trim() : null,
             cmeCredits: cmeMatch?.[1] || null,
           };
         });

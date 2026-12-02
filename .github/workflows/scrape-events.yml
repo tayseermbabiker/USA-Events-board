@@ -41,12 +41,16 @@ jobs:
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
         run: node scripts/export-events.js
 
-      - name: Commit and push events.json
+      - name: Build SEO landing pages, event pages and sitemap
+        continue-on-error: true   # never block the events.json update
+        run: node scripts/build-pages.js
+
+      - name: Commit and push events.json + generated pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/events.json
-          git diff --staged --quiet || (git commit -m "Update events.json" && git push)
+          git add -A public
+          git diff --staged --quiet || (git commit -m "Update events.json and SEO pages" && git push)
 
       - name: Upload logs
         if: always()

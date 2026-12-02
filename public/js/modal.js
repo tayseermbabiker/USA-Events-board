@@ -20,6 +20,10 @@ function cxCalendarRange(event) {
 
 // Conferix's own event page (go.js) — share this rather than the organizer's link
 function cxEventPageUrl(event) {
+  // Prefer the static event page (indexable); fall back to go.js
+  if (event.slug) {
+    try { return new URL(`events/${event.slug}/`, document.baseURI).toString(); } catch { /* fall through */ }
+  }
   try { return new URL(`.netlify/functions/go?id=${encodeURIComponent(event.id)}`, document.baseURI).toString(); }
   catch { return event.registration_url || location.href; }
 }
@@ -137,7 +141,7 @@ function buildEventModalContent(event) {
   const showOrganizer = event.organizer && event.organizer !== event.source;
   const regUrl = event.registration_url || '';
   const calData = JSON.stringify({
-    id: event.id, title: event.title, start_date: event.start_date, end_date: event.end_date,
+    id: event.id, slug: event.slug, title: event.title, start_date: event.start_date, end_date: event.end_date,
     venue_name: event.venue_name, city: event.city, description: event.description,
   }).replace(/'/g, '&#39;');
 

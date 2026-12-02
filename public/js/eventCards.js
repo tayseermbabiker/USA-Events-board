@@ -3,11 +3,22 @@
 const AI_KEYWORDS = ['artificial intelligence', ' ai ', 'machine learning', 'deep learning', 'llm',
   'generative ai', 'chatgpt', 'data science', 'neural', 'nlp', 'computer vision'];
 
+// Extra tags from events.json flags (set at export): CME credits, AI-focused
+const TAG_PILLS = {
+  CME: { label: 'CME', cls: 'health' },
+  AI:  { label: 'AI',  cls: 'ai' },
+};
+
 function getSecondaryTags(event) {
-  if (event.industry === 'AI') return [];
-  const text = ` ${(event.title || '')} ${(event.description || '')} `.toLowerCase();
-  const hasAI = AI_KEYWORDS.some(kw => text.includes(kw));
-  return hasAI ? ['AI'] : [];
+  const tags = [];
+  if (event.cme) tags.push('CME');
+  if (event.ai === true) tags.push('AI');
+  else if (event.ai === undefined) {
+    // older events.json without flags: fall back to keyword check
+    const text = ` ${(event.title || '')} ${(event.description || '')} `.toLowerCase();
+    if (AI_KEYWORDS.some(kw => text.includes(kw))) tags.push('AI');
+  }
+  return tags;
 }
 
 function addIndustryPlaceholder(wrapper, industry) {
@@ -21,9 +32,15 @@ function addIndustryPlaceholder(wrapper, industry) {
 // Industry pill: short uppercase label + colour class (matches Conferix social graphics)
 const INDUSTRY_PILLS = {
   'Finance':    { label: 'Finance',    cls: 'finance' },
-  'Technology': { label: 'Technology', cls: 'tech' },
-  'AI':         { label: 'AI',         cls: 'ai' },
-  'Startup':    { label: 'Startup',    cls: 'startups' },
+  'Tech & AI':  { label: 'Tech & AI',  cls: 'tech' },
+  'Startups':   { label: 'Startups',   cls: 'startups' },
+  'Energy & Government':        { label: 'Energy & Gov', cls: 'energy' },
+  'Real Estate & Construction': { label: 'Real Estate',  cls: 'realestate' },
+  'Hospitality & F&B':          { label: 'Hospitality',  cls: 'hospitality' },
+  // legacy names (older events.json)
+  'Technology': { label: 'Tech & AI',  cls: 'tech' },
+  'AI':         { label: 'Tech & AI',  cls: 'tech' },
+  'Startup':    { label: 'Startups',   cls: 'startups' },
   'Marketing':  { label: 'Marketing',  cls: 'marketing' },
   'Healthcare': { label: 'Healthcare', cls: 'health' },
   'Legal':      { label: 'Legal',      cls: 'legal' },
@@ -96,7 +113,7 @@ function createEventCard(event) {
 
   const pill = getIndustryPill(event.industry);
   const extra = getSecondaryTags(event)
-    .map(tag => { const p = getIndustryPill(tag); return `<span class="cx-pill cx-pill--${p.cls}">${escapeHtml(p.label)}</span>`; })
+    .map(tag => { const p = TAG_PILLS[tag]; return `<span class="cx-pill cx-pill--${p.cls}">${escapeHtml(p.label)}</span>`; })
     .join('');
   const location = formatCity(event.city);
 

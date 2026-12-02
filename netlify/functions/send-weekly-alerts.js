@@ -1,3 +1,4 @@
+const { normalizeIndustry, normalizeIndustryList } = require('../../lib/categories');
 const Airtable = require('airtable');
 const { Resend } = require('resend');
 
@@ -197,19 +198,19 @@ exports.handler = async (event) => {
       const unsubToken = sub.get('unsubscribe_token') || '';
 
       const cityList = citiesPref.split(',').map(s => s.trim()).filter(Boolean);
-      const industryList = industriesPref.split(',').map(s => s.trim()).filter(Boolean);
+      const industryList = normalizeIndustryList(industriesPref);
       const allCities = cityList.some(c => c === 'All Cities');
       const allIndustries = industryList.some(i => i === 'All Industries');
 
       const matched = events.filter(ev => {
         const cityMatch = allCities || cityList.includes(ev.city);
-        const industryMatch = allIndustries || industryList.includes(ev.industry);
+        const industryMatch = allIndustries || industryList.includes(normalizeIndustry(ev.industry));
         return cityMatch && industryMatch;
       });
 
       const earlyBirdMatched = earlyBirdEvents.filter(ev => {
         const cityMatch = allCities || cityList.includes(ev.city);
-        const industryMatch = allIndustries || industryList.includes(ev.industry);
+        const industryMatch = allIndustries || industryList.includes(normalizeIndustry(ev.industry));
         return cityMatch && industryMatch;
       });
 
