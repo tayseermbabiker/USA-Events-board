@@ -34,6 +34,31 @@ function getIndustryPill(industry) {
   return INDUSTRY_PILLS[industry] || { label: industry || 'Event', cls: 'general' };
 }
 
+// City -> "City, ST" for location badges
+const CITY_STATES = {
+  'Austin': 'TX', 'San Francisco': 'CA', 'New York': 'NY', 'Washington DC': 'DC', 'Miami': 'FL',
+  'Chicago': 'IL', 'Los Angeles': 'CA', 'Seattle': 'WA', 'Denver': 'CO', 'Boston': 'MA',
+};
+function formatCity(city) {
+  if (!city) return 'United States';
+  if (city === 'Washington DC') return 'Washington, DC';
+  return CITY_STATES[city] ? `${city}, ${CITY_STATES[city]}` : city;
+}
+
+// Compact card date (month headings carry the year): "Wed, Dec 2" or "Dec 2–3" or "Dec 30 – Jan 2"
+function formatShortDate(start, end) {
+  const s = new Date(start);
+  if (isNaN(s)) return '';
+  const e = end ? new Date(end) : null;
+  if (!e || isNaN(e) || e.toDateString() === s.toDateString() || e < s) {
+    return s.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+  const mon = d => d.toLocaleDateString('en-US', { month: 'short' });
+  return s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear()
+    ? `${mon(s)} ${s.getDate()}–${e.getDate()}`
+    : `${mon(s)} ${s.getDate()} – ${mon(e)} ${e.getDate()}`;
+}
+
 // "December 14, 2026" or "Dec 14 – 16, 2026" for multi-day events
 function formatCardDate(start, end) {
   const s = new Date(start);
@@ -73,12 +98,14 @@ function createEventCard(event) {
   const extra = getSecondaryTags(event)
     .map(tag => { const p = getIndustryPill(tag); return `<span class="cx-pill cx-pill--${p.cls}">${escapeHtml(p.label)}</span>`; })
     .join('');
-  const location = event.city || 'United States';
+  const location = formatCity(event.city);
 
   card.innerHTML = `
-    <div class="cx-card-pills"><span class="cx-pill cx-pill--${pill.cls}">${escapeHtml(pill.label)}</span>${extra}</div>
+    <div class="cx-card-top">
+      <div class="cx-card-pills"><span class="cx-pill cx-pill--${pill.cls}">${escapeHtml(pill.label)}</span>${extra}</div>
+      <time class="cx-card-when" datetime="${escapeHtml(String(event.start_date).slice(0, 10))}" title="${escapeHtml(formatCardDate(event.start_date, event.end_date))}">${escapeHtml(formatShortDate(event.start_date, event.end_date))}</time>
+    </div>
     <h3 class="cx-card-title">${escapeHtml(truncateText(event.title, 90))}</h3>
-    <p class="cx-card-date">${escapeHtml(formatCardDate(event.start_date, event.end_date))}</p>
     <span class="cx-loc">${PIN_SVG}${escapeHtml(location)}</span>
     <span class="cx-card-link">View Event <span aria-hidden="true">&rarr;</span></span>
   `;
@@ -101,7 +128,19 @@ function renderEventCards(events) {
   hideEmptyState();
   updateEventCount(events.length);
 
-  events.forEach(event => {
+  // Chronological, grouped under editorial month headings
+  const sorted = [...events].sort((a, b) => String(a.start_date).localeCompare(String(b.start_date)));
+  let currentMonth = '';
+  sorted.forEach(event => {
+    const monthKey = String(event.start_date).slice(0, 7);
+    if (monthKey !== currentMonth) {
+      currentMonth = monthKey;
+      const d = new Date(monthKey + '-01T12:00:00');
+      const heading = document.createElement('h2');
+      heading.className = 'cx-month';
+      heading.textContent = isNaN(d) ? monthKey : d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      grid.appendChild(heading);
+    }
     grid.appendChild(createEventCard(event));
   });
 
@@ -111,7 +150,7 @@ function renderEventCards(events) {
 function updateEventCount(count) {
   const el = document.getElementById('event-count');
   if (el) {
-    el.textContent = count === 0 ? '' : `${count} upcoming event${count !== 1 ? 's' : ''}`;
+    el.textContent = `${count} event${count !== 1 ? 's' : ''} found`;
   }
 }
 
