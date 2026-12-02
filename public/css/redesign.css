@@ -727,3 +727,55 @@ body.cx-page .faq-cta .btn:hover { background: var(--cx-grad); transform: transl
   body.cx-page .faq-answer-content { padding: 0 18px 18px; }
   body.cx-page .faq-cta { padding: 26px 20px; }
 }
+
+/* ── Event detail popup: compact (badges, title, date+venue, book, one action row) ── */
+.event-modal .modal-sheet { border-radius: 20px; max-width: 620px; }
+.event-modal .modal-body { padding: 28px 30px 26px; }
+.cxm { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--cx-ink); }
+.cxm-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 44px 12px 0; }
+.cxm-badges .cx-pill { margin-bottom: 0; padding: 6px 14px; font-size: 12px; }
+.cxm-badge {
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #5B6576; background: #EEF2F7;
+}
+.cxm-badge--free { color: #0F5A43; background: rgba(15, 90, 67, 0.1); }
+.cxm-title {
+  font-family: 'DM Serif Display', Georgia, serif; font-weight: 400;
+  font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; color: var(--cx-ink); margin: 0 0 6px;
+}
+.cxm-org { margin: 0 0 4px; font-size: 14px; color: #5B6576; }
+.cxm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 18px; }
+.cxm-tile { display: flex; gap: 10px; padding: 12px 14px; border: 1px solid #DCE3EC; border-radius: 12px; min-width: 0; }
+.cxm-icon { width: 20px; height: 20px; flex-shrink: 0; color: #1F3A5F; margin-top: 1px; }
+.cxm-icon svg { width: 100%; height: 100%; }
+.cxm-label { margin: 0 0 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F3A5F; }
+.cxm-value { margin: 0; font-size: 15px; line-height: 1.35; color: var(--cx-ink); overflow-wrap: anywhere; }
+.cxm-sub { margin: 2px 0 0; font-size: 13px; color: #5B6576; overflow-wrap: anywhere; }
+.cxm-book {
+  display: block; text-align: center; padding: 14px 20px; border-radius: 12px;
+  background: var(--cx-ink); color: #fff; font-size: 17px; font-weight: 700; text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cxm-book:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(11, 20, 38, 0.25); color: #fff; }
+.cxm-note { text-align: center; font-size: 12px; color: #5B6576; margin: 8px 0 0; }
+.cxm-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid #E4E9F0;
+}
+.cxm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 40px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff;
+  color: var(--cx-ink); font-family: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.cxm-btn:hover { background: #F4F7FA; border-color: #94A3B8; }
+.cxm-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.cxm-icon-btn { width: 40px; padding: 0; }
+.cxm-divider { flex: 1; }
+@media (max-width: 560px) {
+  .event-modal .modal-body { padding: 24px 18px 20px; }
+  .cxm-grid { grid-template-columns: 1fr; gap: 8px; }
+  .cxm-actions { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .cxm-divider { display: none; }
+  .cxm-btn:not(.cxm-icon-btn) { grid-column: span 3; }
+  .cxm-icon-btn { grid-column: span 2; width: auto; }
+}
