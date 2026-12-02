@@ -42,154 +42,155 @@
     <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/mobile.css">
     <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/redesign.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="https://conferix.com/" class="logo" style="text-decoration:none;">
-                    <h1>Conferix <span class="logo-region">USA</span></h1>
-                    <p class="tagline">Where Professionals Connect</p>
+    <!-- Atmospheric header -->
+    <header class="cx-hero">
+        <svg class="cx-skyline" viewBox="0 0 640 360" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+                <!-- Golden Gate Bridge -->
+                <path d="M0 330 H210"/>
+                <path d="M40 360 V200 M58 360 V200 M40 200 H58 M40 240 H58 M40 290 H58"/>
+                <path d="M152 360 V200 M170 360 V200 M152 200 H170 M152 240 H170 M152 290 H170"/>
+                <path d="M0 260 Q24 300 40 206 M58 206 Q105 330 152 206 M170 206 Q190 300 210 262"/>
+                <!-- Austin Capitol dome -->
+                <path d="M226 360 V316 H316 V360"/>
+                <path d="M244 316 V292 H298 V316"/>
+                <path d="M250 292 Q250 254 271 248 Q292 254 292 292"/>
+                <path d="M271 248 V232 M267 232 H275 M271 232 V222"/>
+                <!-- Mid towers -->
+                <path d="M330 360 V240 H356 V360"/>
+                <path d="M362 360 V206 H384 V360"/>
+                <!-- Empire State Building -->
+                <path d="M396 360 V230 H404 V196 H412 V160 H418 V120 H422 V80 L425 20 L428 80 V120 H432 V160 H438 V196 H446 V230 H454 V360"/>
+                <path d="M412 160 H438 M404 196 H446"/>
+                <!-- One World Trade Center -->
+                <path d="M470 360 V130 L492 104 L514 130 V360"/>
+                <path d="M470 130 L514 360 M514 130 L470 360"/>
+                <path d="M492 104 V50"/>
+                <!-- Chrysler-style spire -->
+                <path d="M528 360 V200 H536 L542 172 L548 146 L551 112 L554 146 L560 172 L566 200 H574 V360"/>
+                <path d="M590 360 V230 H626 V360"/>
+            </g>
+        </svg>
+
+        <div class="cx-nav-shell">
+            <nav class="cx-nav" aria-label="Main">
+                <a href="https://conferix.com/" class="cx-logo" aria-label="Conferix home">
+                    <span class="cx-logo-c">C</span>onferix <span class="cx-logo-region">USA</span>
                 </a>
-                <div class="header-actions">
-                    <a href="/usa/submit.html" class="btn-create">+ Create Event</a>
-                    <button id="login-btn" class="btn-login">Log In</button>
-                    <button id="signup-btn" class="btn-signup">Sign Up</button>
+                <button class="cx-nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+                <div class="cx-nav-menu">
+                    <ul class="cx-nav-links">
+                        <li><a href="/uae/">UAE</a></li>
+                        <li><a href="/usa/" class="active" aria-current="page">USA</a></li>
+                        <li><a href="/sudan/">Impact</a></li>
+                        <li><a href="/usa/submit.html">+ Create Event</a></li>
+                        <li><button id="login-btn" class="cx-nav-login" type="button">Log In</button></li>
+                    </ul>
+                    <button id="signup-btn" class="cx-btn cx-btn-grad cx-btn-sm" type="button">Get Alerts</button>
                 </div>
-            </div>
+            </nav>
+        </div>
+
+        <div class="cx-hero-copy">
+            <h1 class="cx-hero-title">USA Professional<br>Events, <span class="cx-gold">Curated</span></h1>
+            <p class="cx-hero-sub">Conferences, summits &amp; industry forums across the United States</p>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container">
-            <h2 class="hero-headline">Your Gateway to Curated Professional Events</h2>
-            <p class="hero-subtitle">Conferences, networking, and meetups across the United States</p>
-            <button class="hero-cta" onclick="openLoginModal()">Get Personalized Alerts</button>
+    <!-- Docked frosted-glass filter bar -->
+    <section class="cx-filter-dock" id="filters" aria-label="Filter events">
+        <div class="cx-filterbar">
+            <div class="multi-select" id="month-select">
+                <button type="button" class="cx-chip multi-select-btn" id="month-btn">All Months ▾</button>
+                <div class="multi-select-dropdown single-select" id="month-dropdown">
+                    <label><input type="radio" name="filter-month" value=""> All Months</label>
+                </div>
+            </div>
+
+            <div class="multi-select" id="industry-select">
+                <button type="button" class="cx-chip multi-select-btn" id="industry-btn">All Industries ▾</button>
+                <div class="multi-select-dropdown" id="industry-dropdown">
+                    <label><input type="checkbox" value="Technology"> Technology</label>
+                    <label><input type="checkbox" value="AI"> AI</label>
+                    <label><input type="checkbox" value="Startup"> Startup</label>
+                    <label><input type="checkbox" value="Finance"> Finance</label>
+                    <label><input type="checkbox" value="Marketing"> Marketing</label>
+                    <label><input type="checkbox" value="Healthcare"> Healthcare</label>
+                    <label><input type="checkbox" value="Legal"> Legal</label>
+                </div>
+            </div>
+
+            <div class="multi-select" id="city-select">
+                <button type="button" class="cx-chip multi-select-btn" id="city-btn">All Cities ▾</button>
+                <div class="multi-select-dropdown" id="city-dropdown">
+                    <label><input type="checkbox" value="Austin"> Austin</label>
+                    <label><input type="checkbox" value="San Francisco"> San Francisco</label>
+                    <label><input type="checkbox" value="New York"> New York</label>
+                    <label><input type="checkbox" value="Washington DC"> Washington DC</label>
+                    <label><input type="checkbox" value="Miami"> Miami</label>
+                    <label><input type="checkbox" value="Chicago"> Chicago</label>
+                    <label><input type="checkbox" value="Los Angeles"> Los Angeles</label>
+                    <label><input type="checkbox" value="Seattle"> Seattle</label>
+                    <label><input type="checkbox" value="Denver"> Denver</label>
+                    <label><input type="checkbox" value="Boston"> Boston</label>
+                </div>
+            </div>
+
+            <button id="clear-filters" class="cx-clear" type="button">Clear All</button>
         </div>
     </section>
 
-    <!-- Filters Section -->
-    <section class="filters-section" id="filters">
-        <div class="container">
-            <div class="filter-chips">
+    <!-- Events -->
+    <main class="cx-events">
+        <p class="cx-count" id="event-count" aria-live="polite"></p>
 
-                <!-- Month Filter (custom dropdown) -->
-                <div class="multi-select" id="month-select">
-                    <button type="button" class="filter-chip multi-select-btn" id="month-btn">
-                        All Months ▾
-                    </button>
-                    <div class="multi-select-dropdown single-select" id="month-dropdown">
-                        <label><input type="radio" name="filter-month" value=""> All Months</label>
-                    </div>
-                </div>
-
-                <!-- Industry Multi-select -->
-                <div class="multi-select" id="industry-select">
-                    <button type="button" class="filter-chip multi-select-btn" id="industry-btn">
-                        All Industries ▾
-                    </button>
-                    <div class="multi-select-dropdown" id="industry-dropdown">
-                        <label><input type="checkbox" value="Technology"> Technology</label>
-                        <label><input type="checkbox" value="AI"> AI</label>
-                        <label><input type="checkbox" value="Startup"> Startup</label>
-                        <label><input type="checkbox" value="Finance"> Finance</label>
-                        <label><input type="checkbox" value="Marketing"> Marketing</label>
-                        <label><input type="checkbox" value="Healthcare"> Healthcare</label>
-                        <label><input type="checkbox" value="Legal"> Legal</label>
-                    </div>
-                </div>
-
-
-                <!-- City Multi-select -->
-                <div class="multi-select" id="city-select">
-                    <button type="button" class="filter-chip multi-select-btn" id="city-btn">
-                        All Cities ▾
-                    </button>
-                    <div class="multi-select-dropdown" id="city-dropdown">
-                        <label><input type="checkbox" value="Austin"> Austin</label>
-                        <label><input type="checkbox" value="San Francisco"> San Francisco</label>
-                        <label><input type="checkbox" value="New York"> New York</label>
-                        <label><input type="checkbox" value="Washington DC"> Washington DC</label>
-                        <label><input type="checkbox" value="Miami"> Miami</label>
-                        <label><input type="checkbox" value="Chicago"> Chicago</label>
-                        <label><input type="checkbox" value="Los Angeles"> Los Angeles</label>
-                        <label><input type="checkbox" value="Seattle"> Seattle</label>
-                        <label><input type="checkbox" value="Denver"> Denver</label>
-                        <label><input type="checkbox" value="Boston"> Boston</label>
-                    </div>
-                </div>
-
-                <button id="clear-filters" class="btn-text" style="display:none;">Clear All</button>
-
+        <!-- Skeleton placeholders while events load -->
+        <div id="loading" class="cx-loading" aria-label="Loading events">
+            <div class="cx-grid">
+                <div class="cx-skel"><span class="cx-skel-pill"></span><span class="cx-skel-line w90"></span><span class="cx-skel-line w70"></span><span class="cx-skel-line w40 sm"></span><span class="cx-skel-pill sm"></span></div>
+                <div class="cx-skel"><span class="cx-skel-pill"></span><span class="cx-skel-line w80"></span><span class="cx-skel-line w60"></span><span class="cx-skel-line w40 sm"></span><span class="cx-skel-pill sm"></span></div>
+                <div class="cx-skel"><span class="cx-skel-pill"></span><span class="cx-skel-line w90"></span><span class="cx-skel-line w50"></span><span class="cx-skel-line w40 sm"></span><span class="cx-skel-pill sm"></span></div>
+                <div class="cx-skel"><span class="cx-skel-pill"></span><span class="cx-skel-line w70"></span><span class="cx-skel-line w80"></span><span class="cx-skel-line w40 sm"></span><span class="cx-skel-pill sm"></span></div>
             </div>
         </div>
-    </section>
 
-    <!-- Main Events Container -->
-    <main class="events-container">
-        <div class="container">
+        <div id="events-grid" class="cx-grid events-grid"></div>
 
-            <!-- Stats Bar -->
-            <div class="stats-bar" id="stats-bar">
-                <span id="event-count">Loading events...</span>
-            </div>
-
-            <!-- Loading State -->
-            <div id="loading" class="loading">
-                <div class="loading-spinner"></div>
-                <p>Loading professional events...</p>
-            </div>
-
-            <!-- Events Grid -->
-            <div id="events-grid" class="events-grid"></div>
-
-            <!-- Empty State -->
-            <div id="empty-state" class="empty-state" style="display: none;">
-                <div class="empty-icon">📅</div>
-                <h3>No events found</h3>
-                <p>Try adjusting your filters or check back later for new events.</p>
-                <button id="reset-filters" class="btn-primary" style="max-width:300px;margin:0 auto;">Show All Events</button>
-            </div>
-
+        <div id="empty-state" class="cx-empty" style="display: none;">
+            <h3>No events match these filters</h3>
+            <p>Try another month, industry or city.</p>
+            <button id="reset-filters" class="cx-btn cx-btn-dark" type="button">Show All Events</button>
         </div>
+
+        <!-- Inline weekly digest CTA -->
+        <section class="cx-digest" id="newsletter" aria-labelledby="digest-title">
+            <h2 id="digest-title">Never Miss a USA Event &mdash; Delivered <span class="cx-gold">Every Saturday</span></h2>
+            <p class="cx-digest-sub">Your week ahead, filtered by your industries and cities.</p>
+            <form class="cx-digest-form" onsubmit="startDigestSignup(event)">
+                <input type="email" id="digest-email" placeholder="Enter your email" required aria-label="Email address">
+                <button type="submit" class="cx-btn cx-btn-grad">Subscribe</button>
+            </form>
+        </section>
     </main>
 
-    <!-- CTA Section -->
-    <section class="newsletter-section" id="newsletter">
-        <div class="container">
-            <div class="newsletter-box">
-                <h2>Never Miss an Event</h2>
-                <p>Sign up and get curated events by your industry and city interest, delivered every Monday.</p>
-                <div style="display:flex;flex-direction:column;gap:var(--space-sm);max-width:320px;margin:var(--space-lg) auto 0;">
-                    <button class="newsletter-btn" onclick="openLoginModal()">Sign Up</button>
-                    <a href="/usa/submit.html" style="text-align:center;padding:var(--space-sm) var(--space-lg);border:1.5px solid rgba(255,255,255,0.3);border-radius:var(--radius-md);color:var(--white);text-decoration:none;font-weight:600;font-size:var(--font-base);">Create an Event</a>
-                </div>
-            </div>
+    <footer class="cx-footer">
+        <div class="cx-footer-links">
+            <a href="/usa/submit.html">+ Create Your Event &mdash; It's Free</a>
+            <a href="https://conferix.com/about.html">About</a>
+            <a href="https://conferix.com/privacy.html">Privacy</a>
+            <a href="https://conferix.com/terms.html">Terms</a>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p style="margin-bottom: var(--space-md);">
-                    <a href="/usa/submit.html" style="color: var(--accent-gold); text-decoration: none; font-weight: 600;">
-                        + Create Your Event - It's Free
-                    </a>
-                </p>
-                <p>&copy; 2026 Conferix USA. All rights reserved.</p>
-                <p class="footer-note">Curated for US professionals</p>
-            </div>
-        </div>
+        <p>&copy; 2026 Conferix. All rights reserved. Curated for US professionals.</p>
     </footer>
 
     <!-- Event Detail Modal -->
@@ -208,7 +209,7 @@
             <button class="modal-close" onclick="closeLoginModal()" aria-label="Close">&times;</button>
             <div class="modal-body">
                 <h2>Sign Up for Alerts</h2>
-                <p class="modal-subtitle">Choose your preferences and get personalized event alerts every Monday.</p>
+                <p class="modal-subtitle">Choose your preferences and get personalized event alerts every Saturday for the week ahead.</p>
                 <form id="login-form" onsubmit="handleLoginSubmit(event)">
                     <input type="text" id="login-name" name="first_name" placeholder="Your name" required class="input-field">
                     <input type="email" id="login-email" name="email" placeholder="Your work email address" required class="input-field">
@@ -279,6 +280,7 @@
     <script src="js/filters.js"></script>
     <script src="js/modal.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/layout.js"></script>
 
 </body>
 </html>
