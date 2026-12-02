@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned: Playwright Chromium does not support ubuntu-26.04 yet
     timeout-minutes: 20
 
     steps:
