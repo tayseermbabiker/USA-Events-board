@@ -18,7 +18,7 @@
     <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/theme.css">
@@ -232,14 +232,32 @@
             font-weight: bold;
         }
     </style>
+    <link rel="stylesheet" href="css/redesign.css">
 </head>
-<body class="submit-page">
+<body class="submit-page cx-page">
 
-    <header class="submit-header">
-        <div class="container">
-            <a href="./" class="back-link">&larr; Back to Events</a>
-            <h1>Create Your Event</h1>
-            <p>Get your professional event in front of the US business community</p>
+    <header class="cx-hero cx-hero--compact">
+        <div class="cx-nav-shell">
+            <nav class="cx-nav" aria-label="Main">
+                <a href="https://conferix.com/" class="cx-logo" aria-label="Conferix home">
+                    <span class="cx-logo-c">C</span>onferix <span class="cx-logo-region">USA</span>
+                </a>
+                <button class="cx-nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+                <div class="cx-nav-menu">
+                    <ul class="cx-nav-links">
+                        <li><a href="/uae/">UAE</a></li>
+                        <li><a href="/usa/" class="active" aria-current="page">USA</a></li>
+                        <li><a href="/sudan/">Impact</a></li>
+                    </ul>
+                    <a href="/usa/#newsletter" class="cx-btn cx-btn-grad cx-btn-sm">Get Alerts</a>
+                </div>
+            </nav>
+        </div>
+
+        <div class="cx-hero-copy">
+            <a href="./" class="cx-back">&larr; Back to events</a>
+            <h1 class="cx-hero-title cx-hero-title--sm">Create Your Event</h1>
+            <p class="cx-hero-sub">Get your professional event in front of the US business community</p>
         </div>
     </header>
 
@@ -373,6 +391,16 @@
 
     </main>
 
+    <footer class="cx-footer">
+        <div class="cx-footer-links">
+            <a href="/usa/submit.html">+ Create Your Event &mdash; It's Free</a>
+            <a href="https://conferix.com/about.html">About</a>
+            <a href="https://conferix.com/privacy.html">Privacy</a>
+            <a href="https://conferix.com/terms.html">Terms</a>
+        </div>
+        <p>&copy; 2026 Conferix. All rights reserved. Curated for US professionals.</p>
+    </footer>
+
     <script>
         const form = document.getElementById('submit-form');
         const messageEl = document.getElementById('form-message');
@@ -437,5 +465,17 @@
         document.querySelector('input[name="end_date"]').min = today;
     </script>
 
+
+    <script>
+        (function () {
+            var toggle = document.querySelector('.cx-nav-toggle');
+            var menu = document.querySelector('.cx-nav-menu');
+            if (!toggle || !menu) return;
+            toggle.addEventListener('click', function () {
+                var open = menu.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        })();
+    </script>
 </body>
 </html>
