@@ -54,7 +54,13 @@ const PAGES = [
     title: `Tech Events in New York (NYC) ${YEAR} — Conferences & Summits`,
     description: `Upcoming tech events and conferences in New York City in ${YEAR}: fintech, AI and software events with dates, venues and registration links.`,
     intro: `Tech conferences and summits happening in New York City — fintech, AI, software and digital events for professionals working in or travelling to NYC. Listings show dates and venue, and link directly to registration.`,
-    filter: e => e.industry === 'Tech & AI' && e.city === 'New York',
+    // Tech & AI events, plus NYC finance/startup events whose TITLE clearly signals technology
+    // (fintech, insurtech, digital assets, data/AI leaders). Kept strict so general finance events stay out.
+    filter: e => e.city === 'New York' && (
+      e.industry === 'Tech & AI' ||
+      (['Finance', 'Startups'].includes(e.industry) &&
+        /fintech|insurtech|wealthtech|regtech|finovate|digital asset|crypto|blockchain|bitcoin|\bweb3\b|\bCDAO\b|\bdata\b|\bAI\b|payments tech/i.test(e.title))
+    ),
     signup: { label: 'NYC tech events', industries: 'Tech & AI', cities: 'New York' },
     minIndex: 3,
   },

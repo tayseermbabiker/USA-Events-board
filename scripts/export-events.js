@@ -51,14 +51,18 @@ async function exportEvents() {
     seen.set(ev.slug, true);
   }
 
-  const output = { success: true, events, count: events.length };
+  // Never publish placeholder titles scraped from page chrome (e.g. an old "Breadcrumb" record)
+  const clean = events.filter(ev => !/^(breadcrumbs?|navigation|main menu|menu|home|events?|search|share)$/i.test(String(ev.title || '').trim()));
+  if (clean.length !== events.length) console.log(`Skipped ${events.length - clean.length} placeholder-title record(s)`);
+
+  const output = { success: true, events: clean, count: clean.length };
 
   fs.writeFileSync(
     path.join(__dirname, '..', 'public', 'events.json'),
     JSON.stringify(output)
   );
 
-  console.log(`Exported ${events.length} events to public/events.json`);
+  console.log(`Exported ${clean.length} events to public/events.json`);
 }
 
 exportEvents().catch(err => {
