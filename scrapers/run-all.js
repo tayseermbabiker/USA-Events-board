@@ -26,6 +26,7 @@ const ACGScraper = require('./sites/acg');
 const FamilyOfficeScraper = require('./sites/familyoffice');
 const FintechWeeklyScraper = require('./sites/fintechweekly');
 const ANAScraper = require('./sites/ana');
+const AiConferencesScraper = require('./sites/ai-conferences');
 
 const ALL_SCRAPERS = [
   { key: 'eventbrite',         Cls: EventbriteScraper },
@@ -49,6 +50,7 @@ const ALL_SCRAPERS = [
   { key: 'familyoffice',       Cls: FamilyOfficeScraper },
   { key: 'fintechweekly',      Cls: FintechWeeklyScraper },
   { key: 'ana',                Cls: ANAScraper },
+  { key: 'aiconferences',      Cls: AiConferencesScraper },
 ];
 
 const CONCURRENCY = 4;

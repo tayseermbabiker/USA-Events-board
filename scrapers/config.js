@@ -24,21 +24,22 @@ module.exports = {
     emedevents:    { enabled: false },
     primed:        { enabled: true },
     ams:           { enabled: true },
-    clio:          { enabled: true },
-    startupgrind:  { enabled: true },
+    clio:          { enabled: false }, // Cloudflare bot check blocks all automated access (Dec 2026)
+    startupgrind:  { enabled: false }, // local chapter meetups — same brand rule as Meetup/Luma
     uschamber:          { enabled: true },
-    allconferencealert: { enabled: true },
+    allconferencealert: { enabled: false }, // Cloudflare bot check
     legalweek:          { enabled: true },
     digimarcon:         { enabled: true },
     terrapinnna:        { enabled: true },
-    javits:             { enabled: true },
+    javits:             { enabled: false }, // Vercel security checkpoint (HTTP 429)
     fia:                { enabled: true },
-    pionline:           { enabled: true },
+    pionline:           { enabled: false }, // Akamai 'Access Denied' (HTTP 403)
     milken:             { enabled: true },
-    acg:                { enabled: true },
-    familyoffice:       { enabled: true },
+    acg:                { enabled: false }, // ~1,500 local chapter networking events/yr; listing is now a filter app
+    familyoffice:       { enabled: false }, // FOX events are members-only
     fintechweekly:      { enabled: true },
     ana:                { enabled: true },
+    aiconferences:      { enabled: true }, // flagship US AI conferences (scrapers/sites/ai-conferences.js)
   },
 
   // Target cities
