@@ -295,6 +295,15 @@ function footer() {
 
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 
+// Card teaser: organizer's text, minus the credits sentence when credits get their own line
+function cardDesc(ev, hasCreditLine) {
+  let d = String(ev.description || '').replace(/\s+/g, ' ').trim();
+  d = d.replace(/\s*\b0(\.0+)? credits? available\.?/i, '').trim();
+  if (hasCreditLine) d = d.split(/(?<=\.)\s+/).filter(x => !/credit/i.test(x)).join(' ').trim();
+  if (d.length < 25 || d.toLowerCase() === String(ev.title || '').toLowerCase()) return '';
+  return d;
+}
+
 function card(ev) {
   const extra = [ev.cme ? '<span class="cx-pill cx-pill--health">CME</span>' : '', ev.ai ? '<span class="cx-pill cx-pill--ai">AI</span>' : ''].join('');
   const cr = ev.cme ? credits(ev) : '';
@@ -302,10 +311,13 @@ function card(ev) {
             <a class="cx-card" href="events/${esc(ev.slug)}/">
                 <div class="cx-card-pills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px"><span class="cx-pill cx-pill--${PILL[ev.industry] || 'general'}" style="margin:0">${esc(ev.industry)}</span>${extra.replace(/class="cx-pill/g, 'style="margin:0" class="cx-pill')}</div>
                 <h3 class="cx-card-title">${esc(ev.title)}</h3>
-                <p class="cx-card-date">${esc(dateRange(ev))}</p>
-                ${cr ? `<p class="cx-credit">${esc(cr)}</p>` : ''}
-                <span class="cx-loc">${PIN}${esc(cityLabel(ev))}</span>
-                <span class="cx-card-link">View details <span aria-hidden="true">&rarr;</span></span>
+                ${cardDesc(ev, !!cr) ? `<p class="cx-card-desc">${esc(cardDesc(ev, !!cr))}</p>` : ''}
+                <div class="cx-card-foot">
+                    <p class="cx-card-date">${esc(dateRange(ev))}</p>
+                    ${cr ? `<p class="cx-credit">${esc(cr)}</p>` : ''}
+                    <span class="cx-loc">${PIN}${esc(cityLabel(ev))}</span>
+                    <span class="cx-card-link">View details <span aria-hidden="true">&rarr;</span></span>
+                </div>
             </a>`;
 }
 
