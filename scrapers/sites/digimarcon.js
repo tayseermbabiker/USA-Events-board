@@ -72,7 +72,7 @@ class DigiMarConScraper extends BaseScraper {
         const em = m[3] ? MONTHS[m[3].toLowerCase()] : sm;
         ev.startDate = iso(+m[5], sm, +m[2]);
         ev.endDate = m[4] ? iso(+m[5], em === undefined ? sm : em, +m[4]) : null;
-        const name = title.split('·')[0].split(/s[–-]s/)[0].trim(); // drop " – Digital Marketing Conference..." tails
+        const name = title.split('·')[0].split(/\s[–-]\s/)[0].trim(); // drop " – Digital Marketing Conference..." tails
         if (name) ev.name = name;
       } catch (err) {
         ev.startDate = null;
