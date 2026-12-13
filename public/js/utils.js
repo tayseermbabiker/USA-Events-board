@@ -39,6 +39,9 @@ function escapeHtml(text) {
 
 function showLoading() {
   const el = document.getElementById('loading');
+  // the page ships with a static event list (built at deploy) — don't flash skeletons over it
+  const grid = document.getElementById('events-grid');
+  if (grid && grid.querySelector('.cx-card')) return;
   if (el) el.style.display = 'block';
 }
 
@@ -49,6 +52,10 @@ function hideLoading() {
 
 function showEmptyState() {
   const el = document.getElementById('empty-state');
+  // text is set here (not in the HTML) so crawlers don't read "no events" on a page full of events
+  const t = el && el.querySelector('[data-empty-title]'), p = el && el.querySelector('[data-empty-text]');
+  if (t) t.textContent = 'No events match these filters';
+  if (p) p.textContent = 'Try another month, industry or city.';
   if (el) el.style.display = 'block';
 }
 

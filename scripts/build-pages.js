@@ -3,11 +3,17 @@
 //   node scripts/build-pages.js
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { normalizeIndustry, isCme, isAi, eventSlug } = require('../lib/categories');
+const CONTENT = require('../content/landing-content');
 
 const SITE = 'https://conferix.com/usa';
 const PUBLIC = path.join(__dirname, '..', 'public');
 const MANIFEST = path.join(PUBLIC, '.generated-pages.json');
+// Per-event fingerprint + last-changed date (real <lastmod>) and an archive of past events,
+// so their pages stay live after the event (out of the sitemap). Committed with the pages.
+const STATE = path.join(PUBLIC, '.pages-state.json');
+const ARCHIVE_DAYS = 365;
 
 const now = new Date();
 const TODAY = now.toISOString().slice(0, 10);
@@ -18,9 +24,9 @@ const YEAR = now.getMonth() >= 9 ? now.getFullYear() + 1 : now.getFullYear();
 const PAGES = [
   {
     path: 'cme-conferences',
-    h1: `CME Conferences ${YEAR}`,
-    title: `CME Conferences ${YEAR} — Upcoming CME/CE Medical Conferences in the US`,
-    description: `Upcoming CME conferences in ${YEAR} across the US: dates, cities, credits and registration links for physicians, NPs and PAs. Updated twice a week.`,
+    h1: `CME Conferences {YEARS}`,
+    title: `CME Conferences {YEARS} — Upcoming CME/CE Medical Conferences in the US`,
+    description: `Upcoming CME conferences in {YEARS} across the US: dates, cities, credits and registration links for physicians, NPs and PAs. Updated twice a week.`,
     intro: `Live CME/CE conferences where physicians, nurse practitioners and PAs can earn accredited credits in person. Each listing shows dates, city and the number of credits offered where the organizer publishes it, with a direct link to register. The list updates twice a week as new conferences are announced.`,
     filter: e => e.cme,
     signup: { label: 'CME conferences', industries: 'Healthcare' },
@@ -28,9 +34,9 @@ const PAGES = [
   },
   {
     path: 'medical-conferences',
-    h1: `Medical Conferences ${YEAR}`,
-    title: `Medical Conferences ${YEAR} — Upcoming Healthcare Conferences in the US`,
-    description: `Upcoming medical and healthcare conferences in ${YEAR} across the US, from clinical meetings to health-industry summits. Dates, cities and registration links.`,
+    h1: `Medical Conferences {YEARS}`,
+    title: `Medical Conferences {YEARS} — Upcoming Healthcare Conferences in the US`,
+    description: `Upcoming medical and healthcare conferences in {YEARS} across the US, from clinical meetings to health-industry summits. Dates, cities and registration links.`,
     intro: `Medical and healthcare conferences across the US — clinical education, hospital and health-system leadership, pharma and health-tech industry events. Industry and leadership events are listed first, followed by accredited CME/CE meetings. Every listing links straight to the organizer's registration page.`,
     filter: e => e.industry === 'Healthcare',
     sort: (a, b) => (a.cme - b.cme) || a.start_date.localeCompare(b.start_date),
@@ -40,9 +46,9 @@ const PAGES = [
   },
   {
     path: 'tech-conferences',
-    h1: `Tech Conferences ${YEAR}`,
-    title: `Tech Conferences ${YEAR} — Upcoming Technology & AI Conferences in the US`,
-    description: `Upcoming tech conferences in ${YEAR} across the US: fintech, AI, software and digital events with dates, cities and registration links.`,
+    h1: `Tech Conferences {YEARS}`,
+    title: `Tech Conferences {YEARS} — Upcoming Technology & AI Conferences in the US`,
+    description: `Upcoming tech conferences in {YEARS} across the US: fintech, AI, software and digital events with dates, cities and registration links.`,
     intro: `Technology conferences across the US for engineers, product and IT leaders, founders and investors — from fintech and AI to enterprise software. Each listing has dates, city and a direct registration link, and the list refreshes twice a week.`,
     filter: e => e.industry === 'Tech & AI',
     signup: { label: 'tech conferences', industries: 'Tech & AI' },
@@ -50,9 +56,9 @@ const PAGES = [
   },
   {
     path: 'new-york/tech-events',
-    h1: `Tech Events in New York (NYC) ${YEAR}`,
-    title: `Tech Events in New York (NYC) ${YEAR} — Conferences & Summits`,
-    description: `Upcoming tech events and conferences in New York City in ${YEAR}: fintech, AI and software events with dates, venues and registration links.`,
+    h1: `Tech Events in New York (NYC) {YEARS}`,
+    title: `Tech Events in New York (NYC) {YEARS} — Conferences & Summits`,
+    description: `Upcoming tech events and conferences in New York City in {YEARS}: fintech, AI and software events with dates, venues and registration links.`,
     intro: `Tech conferences and summits happening in New York City — fintech, AI, software and digital events for professionals working in or travelling to NYC. Listings show dates and venue, and link directly to registration.`,
     // Tech & AI events, plus NYC finance/startup events whose TITLE clearly signals technology
     // (fintech, insurtech, digital assets, data/AI leaders). Kept strict so general finance events stay out.
@@ -66,9 +72,9 @@ const PAGES = [
   },
   {
     path: 'marketing-conferences',
-    h1: `Marketing Conferences ${YEAR}`,
-    title: `Marketing Conferences ${YEAR} — Upcoming Marketing Events in the US`,
-    description: `Upcoming marketing conferences in ${YEAR} across the US: brand, media, data and AI-for-marketing events with dates, cities and registration links.`,
+    h1: `Marketing Conferences {YEARS}`,
+    title: `Marketing Conferences {YEARS} — Upcoming Marketing Events in the US`,
+    description: `Upcoming marketing conferences in {YEARS} across the US: brand, media, data and AI-for-marketing events with dates, cities and registration links.`,
     intro: `Marketing conferences across the US for brand, media, growth and marketing-technology professionals. See what's coming up, where it's held and register directly with the organizer.`,
     filter: e => e.industry === 'Marketing',
     signup: { label: 'marketing conferences', industries: 'Marketing' },
@@ -76,9 +82,9 @@ const PAGES = [
   },
   {
     path: 'ai-conferences',
-    h1: `AI Conferences ${YEAR}`,
-    title: `AI Conferences ${YEAR} — Upcoming Artificial Intelligence Conferences in the US`,
-    description: `Upcoming AI conferences in ${YEAR} across the US: artificial intelligence, machine learning and generative AI events with dates, cities and registration links.`,
+    h1: `AI Conferences {YEARS}`,
+    title: `AI Conferences {YEARS} — Upcoming Artificial Intelligence Conferences in the US`,
+    description: `Upcoming AI conferences in {YEARS} across the US: artificial intelligence, machine learning and generative AI events with dates, cities and registration links.`,
     intro: `Conferences focused on artificial intelligence — applied AI, machine learning and generative AI — for practitioners, leaders and investors across the US. Listings link straight to the organizer's registration page.`,
     filter: e => e.ai,
     signup: { label: 'AI conferences', industries: 'Tech & AI' },
@@ -198,9 +204,18 @@ function head({ title, description, canonical, index, jsonLd }) {
         .cx-register { display: inline-block; padding: 15px 28px; border-radius: 12px; background: #0B1426; color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
         .cx-register-note { font-size: 13px; color: #5B6576; margin: 10px 0 0; }
         .cx-signup-msg { margin: 12px auto 0; max-width: 520px; font-size: 14px; }
+        .cx-intro p { margin: 0 0 12px; } .cx-intro p:last-child { margin-bottom: 0; }
+        .cx-faq { margin-top: 40px; }
+        .cx-faq h2 { font-size: 22px; font-weight: 800; color: #0B1426; margin: 0 0 14px; }
+        .cx-faq details { background: #fff; border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; box-shadow: 0 6px 20px rgba(11,20,38,.05); }
+        .cx-faq summary { cursor: pointer; font-weight: 700; color: #0B1426; font-size: 16px; }
+        .cx-faq details p { margin: 10px 0 0; color: #3B4556; line-height: 1.65; }
+        .cx-listed { margin: 20px 0 0; font-size: 14px; color: #5B6576; }
+        .cx-listed a { color: #0F5A43; font-weight: 600; }
+        .cx-ended { background: #FFF4E5; color: #8A4B00; border-radius: 10px; padding: 12px 16px; font-weight: 600; margin: 0 0 18px; }
         @media (max-width: 640px) { body.cx-page .cx-seo { padding: 0 16px; margin-top: -50px; } .cx-facts { grid-template-columns: 1fr; } .cx-detail { padding: 22px 18px; } }
     </style>
-${jsonLd ? `    <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
+${(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map(j => `    <script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>\n`).join('')}</head>`;
 }
 
 function hero(h1, sub, back) {
@@ -247,7 +262,7 @@ function signupBox(signup) {
 
 function browseLinks(currentPath, built) {
   const items = built.filter(p => p.path !== currentPath)
-    .map(p => `<li><a href="${esc(p.path)}/">${esc(p.h1.replace(/ \d{4}$/, ''))}</a></li>`).join('');
+    .map(p => `<li><a href="${esc(p.path)}/">${esc(String(p.h1).replace(/\s*\{YEARS\}$/, ''))}</a></li>`).join('');
   return `
         <nav class="cx-browse" aria-label="More event lists">
             <h2>Browse more</h2>
@@ -329,6 +344,140 @@ function writeFile(rel, html, written) {
   written.push(rel.replace(/\\/g, '/'));
 }
 
+// "2026–2027" from the start years of the listed events (falls back to the search year)
+function yearsLabel(list) {
+  const ys = [...new Set(list.map(e => +String(e.start_date).slice(0, 4)).filter(Boolean))].sort();
+  if (!ys.length) return String(YEAR);
+  return ys.length === 1 ? String(ys[0]) : `${ys[0]}–${ys[ys.length - 1]}`;
+}
+const fillYears = (s, label) => String(s).replace(/\{YEARS\}/g, label);
+const stripYears = s => String(s).replace(/\s+\d{4}(–\d{4})?$/, '');
+
+function introHtml(p) {
+  const c = CONTENT[p.path];
+  if (c && c.intro && c.intro.length) return `<div class="cx-intro">${c.intro.map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+  return `<p class="cx-intro">${esc(p.intro)}</p>`;
+}
+function faqHtml(p) {
+  const c = CONTENT[p.path];
+  if (!c || !c.faq || !c.faq.length) return '';
+  return `
+        <section class="cx-faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            ${c.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+        </section>`;
+}
+function faqJsonLd(p) {
+  const c = CONTENT[p.path];
+  if (!c || !c.faq || !c.faq.length) return null;
+  return {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: c.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
+
+// Card for the /usa/ homepage (static HTML for crawlers; the page's JS re-renders the list on load)
+function shortDate(ev) {
+  const s = day(ev.start_date); if (!s) return '';
+  const e = day(ev.end_date);
+  if (!e || e.getTime() <= s.getTime()) return fmt(s, { weekday: 'short', month: 'short', day: 'numeric' });
+  const mon = d => fmt(d, { month: 'short' });
+  return s.getUTCMonth() === e.getUTCMonth() ? `${mon(s)} ${s.getUTCDate()}–${e.getUTCDate()}` : `${mon(s)} ${s.getUTCDate()} – ${mon(e)} ${e.getUTCDate()}`;
+}
+function homeCard(ev) {
+  const extra = [ev.cme ? '<span class="cx-pill cx-pill--health">CME</span>' : '', ev.ai ? '<span class="cx-pill cx-pill--ai">AI</span>' : ''].join('');
+  const d = cardDesc(ev, false);
+  return `<a class="cx-card" href="events/${esc(ev.slug)}/"><div class="cx-card-top"><div class="cx-card-pills"><span class="cx-pill cx-pill--${PILL[ev.industry] || 'general'}">${esc(ev.industry)}</span>${extra}</div><time class="cx-card-when" datetime="${esc(String(ev.start_date).slice(0, 10))}">${esc(shortDate(ev))}</time></div><h3 class="cx-card-title">${esc(ev.title)}</h3>${d ? `<p class="cx-card-desc">${esc(d)}</p>` : ''}<div class="cx-card-foot"><span class="cx-loc">${PIN}${esc(cityLabel(ev))}</span><span class="cx-card-link">View details <span aria-hidden="true">&rarr;</span></span></div></a>`;
+}
+
+// Fill the static regions of public/index.html (the /usa/ page) so crawlers see events without JS
+function renderHome(events, built) {
+  const file = path.join(PUBLIC, 'index.html');
+  let html = fs.readFileSync(file, 'utf8');
+  const crlf = html.includes('\r\n');
+  html = html.replace(/\r\n/g, '\n');
+  const years = yearsLabel(events);
+
+  let cards = ''; let month = '';
+  for (const ev of events) {
+    const m = String(ev.start_date).slice(0, 7);
+    if (m !== month) {
+      month = m;
+      const d = day(`${m}-01`);
+      cards += `<h2 class="cx-month">${esc(fmt(d, { month: 'long', year: 'numeric' }))}</h2>`;
+    }
+    cards += homeCard(ev);
+  }
+  const browse = `<nav class="cx-browse-home" aria-label="Browse by category and city"><h2>Browse by category &amp; city</h2><ul>${
+    built.map(p => `<li><a href="${esc(p.path)}/">${esc(stripYears(fillYears(p.h1, p.years)))}</a></li>`).join('')
+  }</ul></nav>`;
+
+  const swap = (name, inner) => {
+    const re = new RegExp(`(<!-- BUILD:${name} -->)[\\s\\S]*?(<!-- /BUILD:${name} -->)`);
+    if (!re.test(html)) throw new Error(`index.html is missing the BUILD:${name} markers`);
+    html = html.replace(re, `$1${inner}$2`);
+  };
+  swap('events', cards);
+  swap('browse', browse);
+  swap('count', `${events.length} events found`);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>US Professional Conferences ${years}: CME, Medical, Tech &amp; AI | Conferix</title>`);
+  html = html.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1US Professional Conferences ${years} | Conferix$2`);
+  // hide the loading skeleton when the static list is present
+  html = html.replace(/<div id="loading" class="cx-loading"[^>]*>/, `<div id="loading" class="cx-loading" aria-label="Loading events"${events.length ? ' style="display:none"' : ''}>`);
+
+  fs.writeFileSync(file, crlf ? html.replace(/\n/g, '\r\n') : html);
+}
+
+const hashOf = ev => crypto.createHash('sha1').update(JSON.stringify([
+  ev.title, ev.description, ev.start_date, ev.end_date, ev.venue_name, ev.venue_address, ev.city,
+  ev.organizer, ev.industry, ev.registration_url, ev.image_url, ev.is_free, ev.cme, ev.ai,
+])).digest('hex').slice(0, 16);
+
+function eventPage(ev, built, events, { archived = false } = {}) {
+  const yr = String(ev.start_date).slice(0, 4);
+  const baseName = ev.title.replace(/\b(19|20)\d{2}\b/g, '').replace(/\s+/g, ' ').replace(/[\s|:\-–]+$/, '').trim();
+  const where = cityLabel(ev);
+  const cityShort = ev.city || 'USA';
+  const cr = credits(ev);
+  const hasCreditCount = /^Up to/.test(cr);
+  const title = `${baseName} ${yr} — ${cityShort}: Dates, ${hasCreditCount ? 'CME Credits' : 'Venue'} & Registration`;
+  const description = archived
+    ? `${baseName} ${yr} took place ${dateRange(ev)} in ${where}. See dates, venue and organizer, plus upcoming ${ev.industry} events on Conferix.`
+    : `${baseName} ${yr} takes place ${dateRange(ev)} in ${where}${ev.venue_name ? ` at ${ev.venue_name}` : ''}.${hasCreditCount ? ` ${cr}.` : ''} Dates, venue, organizer and registration link.`;
+  const hasContent = (ev.description && ev.description.length >= 40) || !!ev.venue_name || ev.cme;
+  const listedIn = built.filter(p => p.filter(ev));
+  const home = listedIn.find(p => p.index) || listedIn[0];
+  const related = events.filter(x => x.slug !== ev.slug && x.industry === ev.industry).slice(0, 3);
+
+  const facts = [
+    ['Dates', dateRange(ev)],
+    ['Location', [ev.venue_name, where].filter(Boolean).join(' · ')],
+    ev.organizer ? ['Organizer', ev.organizer] : null,
+    ['Category', ev.industry + (ev.cme ? ' · CME/CE' : '')],
+    cr ? ['Credits', cr] : null,
+  ].filter(Boolean);
+
+  const listedHtml = listedIn.length
+    ? `<p class="cx-listed">Listed in: ${listedIn.map(p => `<a href="${esc(p.path)}/">${esc(stripYears(fillYears(p.h1, p.years)))}</a>`).join(' · ')} · <a href="./">All US events</a></p>`
+    : `<p class="cx-listed">Listed in: <a href="./">All US events</a></p>`;
+
+  return head({
+    title, description, canonical: eventUrl(ev), index: hasContent,
+    jsonLd: { '@context': 'https://schema.org', ...jsonLdEvent(ev) },
+  }) + hero(ev.title, `${dateRange(ev)} · ${where}`, home ? { href: `${home.path}/`, label: stripYears(fillYears(home.h1, home.years)) } : { href: './', label: 'All US events' }) + `
+        <article class="cx-detail">
+            ${archived ? `<p class="cx-ended">This event has ended. Browse upcoming ${esc(ev.industry)} events below.</p>` : ''}
+            <dl class="cx-facts">${facts.map(([k, v]) => `<div class="cx-fact"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+            ${ev.description ? `<p class="cx-desc">${esc(ev.description)}</p>` : ''}
+            ${!archived && ev.registration_url ? `<a class="cx-register" href="${esc(ev.registration_url)}" target="_blank" rel="noopener nofollow">Register on the official site &rarr;</a>
+            <p class="cx-register-note">Registration is handled by ${esc(ev.organizer || 'the organizer')}.</p>` : ''}
+            ${listedHtml}
+        </article>
+        ${related.length ? `<section class="cx-related"><h2>${archived ? 'Upcoming' : 'More'} ${esc(ev.industry)} events</h2><div class="cx-grid">${related.map(card).join('')}</div></section>` : ''}
+        ${signupBox(home ? home.signup : { label: `${ev.industry} events`, industries: ev.industry })}
+        ${browseLinks(null, built)}` + footer();
+}
+
 function main() {
   const data = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'events.json'), 'utf8'));
   const seenSlugs = new Set();
@@ -352,7 +501,30 @@ function main() {
     .filter(ev => (ev.end_date || ev.start_date) >= TODAY)
     .sort((a, b) => a.start_date.localeCompare(b.start_date));
 
-  // remove pages from the previous run (expired events, etc.)
+  // ---- state: real lastmod per event + archive of past events ----
+  const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { events: {} };
+  const keep = {
+    id: 1, slug: 1, title: 1, description: 1, start_date: 1, end_date: 1, venue_name: 1, venue_address: 1, city: 1,
+    organizer: 1, industry: 1, registration_url: 1, image_url: 1, is_free: 1, cme: 1, ai: 1,
+  };
+  const slim = ev => Object.fromEntries(Object.entries(ev).filter(([k]) => keep[k]));
+  for (const ev of events) {
+    const h = hashOf(ev);
+    const prev = state.events[ev.slug];
+    ev.lastmod = prev && prev.hash === h ? prev.lastmod : TODAY;
+    state.events[ev.slug] = { hash: h, lastmod: ev.lastmod, data: slim(ev) };
+  }
+  const current = new Set(events.map(e => e.slug));
+  const cutoff = new Date(Date.now() - ARCHIVE_DAYS * 864e5).toISOString().slice(0, 10);
+  const archived = [];
+  for (const [slug, st] of Object.entries(state.events)) {
+    if (current.has(slug)) continue;
+    const ended = (st.data.end_date || st.data.start_date) < TODAY;
+    if (!ended || (st.data.end_date || st.data.start_date) < cutoff) { delete state.events[slug]; continue; } // removed or too old
+    archived.push({ ...st.data, slug });
+  }
+
+  // remove pages from the previous run (they are regenerated below)
   if (fs.existsSync(MANIFEST)) {
     const prev = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
     for (const rel of prev.files || []) {
@@ -366,16 +538,17 @@ function main() {
   }
 
   const written = [];
-  const sitemap = [`${SITE}/`];
+  const sitemap = [{ loc: `${SITE}/`, lastmod: TODAY }];
   const report = [];
 
   const built = PAGES.map(p => {
     const list = events.filter(p.filter);
     if (p.sort) list.sort(p.sort);
-    return { ...p, list, index: list.length >= p.minIndex };
+    return { ...p, list, years: yearsLabel(list), index: list.length >= p.minIndex };
   });
 
   for (const p of built) {
+    const h1 = fillYears(p.h1, p.years);
     let body = '';
     if (p.list.length === 0) {
       body = `<div class="cx-empty-note">No upcoming events in this list right now — new ones are added twice a week. Subscribe below and we'll email you when they're announced.</div>`;
@@ -387,79 +560,61 @@ function main() {
         if (!grp) groups.push(grp = { name: g, items: [] });
         grp.items.push(ev);
       }
-      body = groups.map(g => `<h2 class="cx-month">${esc(g.name)}</h2>${g.items.map(card).join('')}`).join('');
-      body = `<div class="cx-grid">${body}</div>`;
+      body = `<div class="cx-grid">${groups.map(g => `<h2 class="cx-month">${esc(g.name)}</h2>${g.items.map(card).join('')}`).join('')}</div>`;
     } else {
       body = `<div class="cx-grid">${p.list.map(card).join('')}</div>`;
     }
 
-    const html = head({
-      title: p.title, description: p.description, canonical: pageUrl(p.path), index: p.index,
-      jsonLd: {
-        '@context': 'https://schema.org', '@type': 'ItemList', name: p.h1,
-        itemListElement: p.list.map((ev, i) => ({ '@type': 'ListItem', position: i + 1, item: jsonLdEvent(ev) })),
+    const jsonLd = [
+      {
+        '@context': 'https://schema.org', '@type': 'ItemList', name: h1,
+        itemListElement: p.list.map((ev, i) => ({ '@type': 'ListItem', position: i + 1, url: eventUrl(ev), item: jsonLdEvent(ev) })),
       },
-    }) + hero(p.h1, null, { href: './', label: 'All US events' }) + `
-        <p class="cx-intro">${esc(p.intro)}</p>
+      faqJsonLd(p),
+    ].filter(Boolean);
+
+    const html = head({
+      title: fillYears(p.title, p.years), description: fillYears(p.description, p.years),
+      canonical: pageUrl(p.path), index: p.index, jsonLd,
+    }) + hero(h1, null, { href: './', label: 'All US events' }) + `
+        ${introHtml(p)}
         <p class="cx-count-line">${p.list.length} upcoming event${p.list.length === 1 ? '' : 's'}</p>
         ${body}
+        ${faqHtml(p)}
         ${signupBox(p.signup)}
         ${browseLinks(p.path, built)}` + footer();
 
     writeFile(`${p.path}/index.html`, html, written);
-    if (p.index) sitemap.push(pageUrl(p.path));
-    report.push({ page: `/usa/${p.path}/`, events: p.list.length, indexed: p.index });
+    if (p.index) sitemap.push({ loc: pageUrl(p.path), lastmod: TODAY });
+    report.push({ page: `/usa/${p.path}/`, h1, events: p.list.length, indexed: p.index, faq: !!faqJsonLd(p) });
   }
 
-  // event pages
+  // upcoming event pages (in the sitemap when they have real content)
   let indexedEvents = 0;
   for (const ev of events) {
-    const yr = String(ev.start_date).slice(0, 4);
-    const baseName = ev.title.replace(/\b(19|20)\d{2}\b/g, '').replace(/\s+/g, ' ').replace(/[\s|:\-–]+$/, '').trim();
-    const title = `${baseName} ${yr}: dates, location & registration`;
-    const where = cityLabel(ev);
-    const description = `${baseName} ${yr} takes place ${dateRange(ev)} in ${where}. Dates, venue, organizer${ev.cme ? ', CME/CE credits' : ''} and registration link.`;
+    writeFile(`events/${ev.slug}/index.html`, eventPage(ev, built, events), written);
     const hasContent = (ev.description && ev.description.length >= 40) || !!ev.venue_name || ev.cme;
-    const home = built.find(p => p.index && p.filter(ev)) || built.find(p => p.filter(ev));
-    const related = events.filter(x => x !== ev && x.industry === ev.industry).slice(0, 3);
-    const cr = credits(ev);
-
-    const facts = [
-      ['Dates', dateRange(ev)],
-      ['Location', [ev.venue_name, where].filter(Boolean).join(' · ')],
-      ev.organizer ? ['Organizer', ev.organizer] : null,
-      ['Category', ev.industry + (ev.cme ? ' · CME/CE' : '')],
-      cr ? ['Credits', cr] : null,
-    ].filter(Boolean);
-
-    const html = head({
-      title, description, canonical: eventUrl(ev), index: hasContent,
-      jsonLd: { '@context': 'https://schema.org', ...jsonLdEvent(ev) },
-    }) + hero(ev.title, `${dateRange(ev)} · ${where}`, home ? { href: `${home.path}/`, label: home.h1 } : { href: './', label: 'All US events' }) + `
-        <article class="cx-detail">
-            <dl class="cx-facts">${facts.map(([k, v]) => `<div class="cx-fact"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-            ${ev.description ? `<p class="cx-desc">${esc(ev.description)}</p>` : ''}
-            ${ev.registration_url ? `<a class="cx-register" href="${esc(ev.registration_url)}" target="_blank" rel="noopener nofollow">Register on the official site &rarr;</a>
-            <p class="cx-register-note">Registration is handled by ${esc(ev.organizer || 'the organizer')}.</p>` : ''}
-        </article>
-        ${related.length ? `<section class="cx-related"><h2>More ${esc(ev.industry)} events</h2><div class="cx-grid">${related.map(card).join('')}</div></section>` : ''}
-        ${signupBox(home ? home.signup : { label: `${ev.industry} events`, industries: ev.industry })}
-        ${browseLinks(null, built)}` + footer();
-
-    writeFile(`events/${ev.slug}/index.html`, html, written);
-    if (hasContent) { sitemap.push(eventUrl(ev)); indexedEvents++; }
+    if (hasContent) { sitemap.push({ loc: eventUrl(ev), lastmod: ev.lastmod }); indexedEvents++; }
+  }
+  // past event pages: stay live with an "ended" note, never in the sitemap
+  for (const ev of archived) {
+    writeFile(`events/${ev.slug}/index.html`, eventPage(ev, built, events, { archived: true }), written);
   }
 
-  // sitemap (conferix.com/usa/sitemap.xml — referenced from conferix.com/robots.txt)
+  // /usa/ homepage static regions
+  renderHome(events, built);
+
+  // sitemap (conferix.com/usa/sitemap.xml — child of the conferix.com/sitemap.xml index)
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map(u => `  <url><loc>${esc(u)}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}
+${sitemap.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}
 </urlset>
 `;
   writeFile('sitemap.xml', xml, written);
+  fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
   fs.writeFileSync(MANIFEST, JSON.stringify({ generated: new Date().toISOString(), files: written }, null, 1));
 
-  console.log(`Built ${built.length} landing pages, ${events.length} event pages (${indexedEvents} indexable), sitemap with ${sitemap.length} URLs`);
+  console.log(`Built ${built.length} landing pages, ${events.length} upcoming event pages (${indexedEvents} in sitemap), ${archived.length} archived event pages, sitemap with ${sitemap.length} URLs`);
   console.table(report);
 }
 

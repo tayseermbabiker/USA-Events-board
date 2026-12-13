@@ -1,0 +1,1451 @@
+{
+ "events": {
+  "dermatology-and-family-medicine-2026": {
+   "hash": "ba8d3543c4ce8b29",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recG5JHlhyTpWaUBt",
+    "title": "Dermatology and Family Medicine",
+    "description": "CME/CE Conference. 0 credits available.",
+    "start_date": "2026-12-14",
+    "venue_address": "Lido Beach Resort",
+    "organizer": "American Medical Seminars",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.americanmedicalseminars.com/events/pediatric-emergency-medicine-a-review-and-clinical-update-2026/?datetime=318",
+    "cme": true,
+    "ai": false,
+    "slug": "dermatology-and-family-medicine-2026",
+    "venue_name": null
+   }
+  },
+  "the-financial-club-retreat-san-francisco-2027": {
+   "hash": "a0a4c382e7604361",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec4Zn7nE9Ec9uGzy",
+    "title": "The Financial Club Retreat San Francisco 2027",
+    "description": "Curated gathering of senior leaders in fintech, banking, digital assets, AI and financial infrastructure, formerly Fintech Retreat.",
+    "start_date": "2027-01-25",
+    "end_date": "2027-01-25",
+    "city": "San Francisco",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://financialclub.com/retreats",
+    "cme": false,
+    "ai": false,
+    "slug": "the-financial-club-retreat-san-francisco-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "pri-med-south-2027": {
+   "hash": "64ff08fba2d78e2d",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recFJ2N3jBsE2aKl8",
+    "title": "Pri-Med South",
+    "description": "Primary care CME/CE conference. Earn up to 23.00 CME/CE Credits.",
+    "start_date": "2027-02-05",
+    "end_date": "2027-02-07",
+    "city": "Miami",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/south",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-south-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "fia-sifma-amg-asset-management-derivatives-forum-2027": {
+   "hash": "5dc53cd2bf783a0e",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rechOoq3fGNDf6mAz",
+    "title": "FIA-SIFMA AMG Asset Management Derivatives Forum 2027",
+    "description": "FIA conference for the cleared derivatives and futures industry, February 9–12, 2027 in New Orleans, LA.",
+    "start_date": "2027-02-09",
+    "end_date": "2027-02-12",
+    "venue_address": "New Orleans, LA",
+    "city": "New Orleans",
+    "organizer": "FIA",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://www.fia.org/fia/events/asset-management-derivatives-forum",
+    "cme": false,
+    "ai": false,
+    "slug": "fia-sifma-amg-asset-management-derivatives-forum-2027",
+    "venue_name": null
+   }
+  },
+  "pri-med-washington-d-c-regional-cme-ce-medical-conference-2027": {
+   "hash": "ff0cd09e7ce8a995",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reczIAxEDQOm4mqJw",
+    "title": "Pri-Med Washington, D.C. | Regional CME/CE Medical Conference",
+    "description": "Primary care CME/CE conference. Earn up to 13.00 CME/CE Credits.",
+    "start_date": "2027-02-16",
+    "end_date": "2027-02-17",
+    "venue_name": null,
+    "city": "Washington DC",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/regional-conference-washington-dc",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-washington-d-c-regional-cme-ce-medical-conference-2027",
+    "venue_address": null
+   }
+  },
+  "ai-engineer-world-s-fair-2027": {
+   "hash": "81b37d1bdf97591d",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec0vgABAqh9Mzvdk",
+    "title": "AI Engineer World's Fair 2027",
+    "description": "AI Engineer World's Fair — a leading artificial intelligence conference in San Francisco, for AI practitioners, engineers, leaders and investors.",
+    "start_date": "2027-02-17",
+    "end_date": "2027-02-19",
+    "venue_name": "Moscone West",
+    "city": "San Francisco",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.ai.engineer/",
+    "cme": false,
+    "ai": true,
+    "slug": "ai-engineer-world-s-fair-2027",
+    "venue_address": null
+   }
+  },
+  "finai-banking-summit-2027": {
+   "hash": "9766a42f69bc2c7a",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec9buphiyUb2GY3g",
+    "title": "FinAi Banking Summit 2027",
+    "description": "Successor to the Bank Automation Summit, focused on AI and automation in banking and financial services.",
+    "start_date": "2027-03-01",
+    "end_date": "2027-03-02",
+    "venue_name": "The Westin Denver",
+    "city": "Denver",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://finai.events/",
+    "cme": false,
+    "ai": true,
+    "slug": "finai-banking-summit-2027",
+    "venue_address": null
+   }
+  },
+  "cdao-financial-services-and-cdao-insurance-2027": {
+   "hash": "6ad89c7de6bbb6d8",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recZHF5fSDeKJlyMX",
+    "title": "CDAO Financial Services & CDAO Insurance 2027",
+    "description": "Corinium's co-located conferences for chief data and analytics officers in banking, financial services and insurance.",
+    "start_date": "2027-03-01",
+    "end_date": "2027-03-02",
+    "venue_name": "Convene 237 Park Ave.",
+    "city": "New York",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://cdaofs.coriniumintelligence.com/",
+    "cme": false,
+    "ai": false,
+    "slug": "cdao-financial-services-and-cdao-insurance-2027",
+    "venue_address": null
+   }
+  },
+  "legalweek-2027": {
+   "hash": "bc80c5ad2c83ed64",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec003hPQKChvoKqh",
+    "title": "Legalweek 2027",
+    "description": "Legalweek is one of the largest legal industry and legal technology conferences in the US, covering AI, legal operations, eDiscovery, cybersecurity and law firm management for legal professionals, technologists and business leaders.",
+    "start_date": "2027-03-01",
+    "end_date": "2027-03-03",
+    "venue_name": "New York Hilton Midtown",
+    "venue_address": "1335 6th Ave, New York, NY",
+    "city": "New York",
+    "organizer": "ALM",
+    "industry": "Legal",
+    "is_free": false,
+    "registration_url": "https://www.event.law.com/legalweek/",
+    "cme": false,
+    "ai": false,
+    "slug": "legalweek-2027"
+   }
+  },
+  "fia-international-futures-industry-conference-boca-2027": {
+   "hash": "a5914a4dd0f95608",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reclVKXVKzj8PblT6",
+    "title": "FIA International Futures Industry Conference (Boca) 2027",
+    "description": "FIA conference for the cleared derivatives and futures industry, March 8–10, 2027 in Boca Raton, FL.",
+    "start_date": "2027-03-08",
+    "end_date": "2027-03-10",
+    "venue_address": "Boca Raton, FL",
+    "city": "Boca Raton",
+    "organizer": "FIA",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://www.fia.org/fia/events/fia-global-cleared-markets-conference",
+    "cme": false,
+    "ai": false,
+    "slug": "fia-international-futures-industry-conference-boca-2027",
+    "venue_name": null
+   }
+  },
+  "world-vaccine-congress-washington-2027": {
+   "hash": "1b69d2434be63895",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recDzzs4M48Fya001",
+    "title": "World Vaccine Congress Washington 2027",
+    "description": "Bringing together government, big pharma, big biotech, SME biotech, academia and the wider service provider community and their partners to discuss the scientific, clinical and strategic advances and opportunities of the vaccine industry.",
+    "start_date": "2027-03-09",
+    "end_date": "2027-03-11",
+    "venue_name": "Walter E. Washington Convention Center",
+    "venue_address": "Washington D.C.",
+    "city": "Washington DC",
+    "organizer": "Terrapinn",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/world-vaccine-congress-washington",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11122.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "world-vaccine-congress-washington-2027"
+   }
+  },
+  "world-biosecurity-congress-and-expo-usa-2027": {
+   "hash": "7d555babee765bf8",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recGKpS9sualpZyr2",
+    "title": "World BioSecurity Congress & Expo USA 2027",
+    "description": "World BioSecurity Congress USA connects biodefense, military, and public health leaders. Join decision-makers from BARDA, DoD, ASPR, and DHS to advance active preparedness, AI-powered biosurveillance, and next-generation medical countermeasures to de",
+    "start_date": "2027-03-09",
+    "end_date": "2027-03-11",
+    "venue_name": "Walter E. Washington Convention Center",
+    "venue_address": "Washington D.C.",
+    "city": "Washington DC",
+    "organizer": "Terrapinn",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/world-biosecurity-congress-expo-usa",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11177.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "world-biosecurity-congress-and-expo-usa-2027"
+   }
+  },
+  "instant-payments-summit-us-kinfos-2027": {
+   "hash": "062f94d48e8013f7",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recPnucNOPlTNEjOY",
+    "title": "Instant Payments Summit US 2027 (Kinfos)",
+    "description": "12th US edition of the Kinfos summit on real-time payments and fraud management.",
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-11",
+    "venue_name": "Instant Payments Summit US 2027 (Kinfos)",
+    "city": "Atlanta",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://kinfos.events/ips",
+    "cme": false,
+    "ai": false,
+    "slug": "instant-payments-summit-us-kinfos-2027",
+    "venue_address": null
+   }
+  },
+  "agentic-automation-in-finance-summit-us-kinfos-2027": {
+   "hash": "0983e28c56761e9c",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recpq28fL5BwTdR43",
+    "title": "Agentic Automation in Finance Summit US 2027 (Kinfos)",
+    "description": "Kinfos summit on AI agents and automation in banking and financial services.",
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-11",
+    "venue_name": "Agentic Automation in Finance Summit US 2027 (Kinfos)",
+    "city": "Atlanta",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://kinfos.events/haf/",
+    "cme": false,
+    "ai": false,
+    "slug": "agentic-automation-in-finance-summit-us-kinfos-2027",
+    "venue_address": null
+   }
+  },
+  "digital-asset-summit-nyc-blockworks-2027": {
+   "hash": "a149f82b1d6ae9b7",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recpytktaunsy2cga",
+    "title": "Digital Asset Summit NYC 2027 (Blockworks)",
+    "description": "Blockworks' institutional conference on onchain capital markets, stablecoins, payments, DeFi and US policy.",
+    "start_date": "2027-03-30",
+    "end_date": "2027-04-01",
+    "venue_name": "Javits North",
+    "city": "New York",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://blockworks.com/event/digital-asset-summit-nyc",
+    "cme": false,
+    "ai": false,
+    "slug": "digital-asset-summit-nyc-blockworks-2027",
+    "venue_address": null
+   }
+  },
+  "insurtech-spring-conference-2027": {
+   "hash": "a2c27f970a7f5115",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec70Ja8Gp0BQwOnJ",
+    "title": "InsurTech Spring Conference 2027",
+    "description": "8th InsurTech NY Spring Conference with P&amp;C and Life &amp; Health tracks and a startup competition.",
+    "start_date": "2027-04-05",
+    "end_date": "2027-04-06",
+    "venue_name": "Pier 60, Chelsea Piers",
+    "city": "New York",
+    "industry": "Startups",
+    "is_free": false,
+    "registration_url": "https://www.insurtechny.com/insurtech-spring-conference/",
+    "cme": false,
+    "ai": false,
+    "slug": "insurtech-spring-conference-2027",
+    "venue_address": null
+   }
+  },
+  "sfe-digital-directions-2027": {
+   "hash": "714bf52f94c4a2e0",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reczMVvjCGufrTReA",
+    "title": "SFE Digital Directions 2027",
+    "description": "Annual conference of the Southeastern Financial Exchange on digital transformation, AI, payments, fraud mitigation and compliance for financial institutions.",
+    "start_date": "2027-04-05",
+    "end_date": "2027-04-07",
+    "venue_name": "Perdido Beach Resort",
+    "city": "Orange Beach",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://www.sfeannual.org/",
+    "cme": false,
+    "ai": false,
+    "slug": "sfe-digital-directions-2027",
+    "venue_address": null
+   }
+  },
+  "fraud-fight-club-round-iv-2027": {
+   "hash": "b704907e1060449e",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recWIdCAZWThesk1O",
+    "title": "Fraud Fight Club Round IV 2027",
+    "description": "Practitioner-led conference for fraud prevention professionals from banks, fintechs and payment providers.",
+    "start_date": "2027-04-06",
+    "end_date": "2027-04-07",
+    "venue_name": "The Revelry North End, Camp North End",
+    "city": "Charlotte",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://www.fraudfightclub.com/",
+    "cme": false,
+    "ai": false,
+    "slug": "fraud-fight-club-round-iv-2027",
+    "venue_address": null
+   }
+  },
+  "digimarcon-california-2027": {
+   "hash": "eb30e6e36c4e1b01",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rechN06lu6muJfnXd",
+    "title": "DigiMarCon California 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Los Angeles.",
+    "start_date": "2027-04-07",
+    "end_date": "2027-04-08",
+    "venue_name": "Loews Hollywood Hotel",
+    "venue_address": "1755 N Highland Ave, Los Angeles, CA",
+    "city": "Los Angeles",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconcalifornia.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-california-2027"
+   }
+  },
+  "smarter-faster-payments-nacha-2027": {
+   "hash": "af2bf708bcebcf93",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recJICwq3BpcfGeIy",
+    "title": "Smarter Faster Payments 2027 (Nacha)",
+    "description": "Nacha's annual payments conference covering ACH, faster payments, fraud and payments innovation.",
+    "start_date": "2027-04-11",
+    "end_date": "2027-04-14",
+    "venue_name": "Gaylord National Resort & Convention Center",
+    "city": "Washington DC",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://payments.nacha.org/",
+    "cme": false,
+    "ai": false,
+    "slug": "smarter-faster-payments-nacha-2027",
+    "venue_address": null
+   }
+  },
+  "ana-in-house-agency-conference-2027": {
+   "hash": "baa7c03b6fc134aa",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recMlKH6BBqQb4ItP",
+    "title": "2027 ANA In-House Agency Conference",
+    "start_date": "2027-04-12",
+    "city": "Miami",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/IHA-APR27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-in-house-agency-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "masters-of-in-house-agency-conference-2027": {
+   "hash": "916d749c4b51337d",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recSzB74HGH3u5vFm",
+    "title": "2027 Masters of In-House Agency Conference",
+    "start_date": "2027-04-12",
+    "city": "Miami",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/IHA-APR27",
+    "cme": false,
+    "ai": false,
+    "slug": "masters-of-in-house-agency-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "festival-of-biologics-usa-2027": {
+   "hash": "549a42ba2c3ce9a4",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reco8aXKEaRQjuQWv",
+    "title": "Festival of Biologics USA 2027",
+    "description": "The Festival of Biologics San Diego combines three, outstanding conferences, focusing on antibodies, immunotherapy and clinical trials, all under one roof.",
+    "start_date": "2027-04-13",
+    "end_date": "2027-04-15",
+    "venue_name": "Thomas M. Menino Convention & Exhibition Center",
+    "venue_address": "Boston",
+    "city": "Boston",
+    "organizer": "Terrapinn",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/festival-of-biologics-usa",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11109.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "festival-of-biologics-usa-2027"
+   }
+  },
+  "transact-2027": {
+   "hash": "a754a618b437761b",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reclxnme8wHFYRt7Q",
+    "title": "TRANSACT 2027",
+    "description": "The Electronic Transactions Association's three-day event on the business of payments technology.",
+    "start_date": "2027-04-19",
+    "end_date": "2027-04-21",
+    "venue_name": "Mandalay Bay Convention Center",
+    "city": "Las Vegas",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://transactshow.com/",
+    "cme": false,
+    "ai": false,
+    "slug": "transact-2027",
+    "venue_address": null
+   }
+  },
+  "digimarcon-mid-atlantic-2027": {
+   "hash": "a82c9d2515a58a4c",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recKrGG9wrCgzX7Yv",
+    "title": "DigiMarCon Mid-Atlantic 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Baltimore.",
+    "start_date": "2027-04-20",
+    "venue_name": "Sheraton Inner Harbor Hotel",
+    "venue_address": "300 S Charles St, Baltimore, MD",
+    "city": "Baltimore",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconmidatlantic.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-mid-atlantic-2027"
+   }
+  },
+  "insurance-innovators-usa-2027": {
+   "hash": "970a052c1864d325",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recWU7Uy0M77l7gBm",
+    "title": "Insurance Innovators USA 2027",
+    "description": "US insurance innovation conference bringing together carriers, insurtechs and industry leaders.",
+    "start_date": "2027-04-20",
+    "end_date": "2027-04-21",
+    "venue_name": "Music City Center",
+    "city": "Nashville",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://insurance-innovators.com/events/usa/",
+    "cme": false,
+    "ai": false,
+    "slug": "insurance-innovators-usa-2027",
+    "venue_address": null
+   }
+  },
+  "digimarcon-new-england-2027": {
+   "hash": "6a3c4ae6e2b8ad73",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rechWFjoeLhGEipDn",
+    "title": "DigiMarCon New England 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Boston.",
+    "start_date": "2027-04-22",
+    "venue_name": "The Westin Copley Place Boston Hotel",
+    "venue_address": "10 Huntington Ave, Boston, MA",
+    "city": "Boston",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconnewengland.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-new-england-2027"
+   }
+  },
+  "ana-masters-of-data-conference-2027": {
+   "hash": "547a2233b0272766",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recx5v0M8CKCThaLy",
+    "title": "2027 ANA Masters of Data Conference",
+    "start_date": "2027-04-26",
+    "city": "Los Angeles",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/DATA-APR27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-masters-of-data-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "pri-med-west-2027": {
+   "hash": "b286e046770fa381",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recJzko6TBZCYugBl",
+    "title": "Pri-Med West",
+    "description": "Primary care CME/CE conference. Earn up to 23.00 CME/CE Credits.",
+    "start_date": "2027-04-28",
+    "end_date": "2027-04-30",
+    "city": "Los Angeles",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/west",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-west-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "finovatespring-2027": {
+   "hash": "13b18aa2d76b3b64",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recwCGSzuMSMXHg5f",
+    "title": "FinovateSpring 2027",
+    "description": "West Coast fintech conference built around live demos from 50+ companies and 100+ expert speakers.",
+    "start_date": "2027-05-03",
+    "end_date": "2027-05-05",
+    "venue_name": "Gaylord Pacific Resort & Convention Center",
+    "city": "San Diego",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://informaconnect.com/finovatespring/",
+    "cme": false,
+    "ai": false,
+    "slug": "finovatespring-2027",
+    "venue_address": null
+   }
+  },
+  "consensus-miami-2027": {
+   "hash": "506e8dc4b0d1493c",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reccjyhiXD8aT45ZA",
+    "title": "Consensus Miami 2027",
+    "description": "CoinDesk's flagship crypto and digital assets conference, covering tokenisation, institutional adoption and AI-driven commerce.",
+    "start_date": "2027-05-04",
+    "end_date": "2027-05-06",
+    "venue_name": "Miami Beach Convention Center",
+    "city": "Miami",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://consensus.coindesk.com/",
+    "cme": false,
+    "ai": false,
+    "slug": "consensus-miami-2027",
+    "venue_address": null
+   }
+  },
+  "digimarcon-northwest-2027": {
+   "hash": "d729d81111efe933",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recQXrKgpHpCGLtGT",
+    "title": "DigiMarCon Northwest 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Seattle.",
+    "start_date": "2027-05-06",
+    "venue_name": "The Westin Seattle Hotel",
+    "venue_address": "1900 5th Ave, Seattle, WA",
+    "city": "Seattle",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconnorthwest.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-northwest-2027"
+   }
+  },
+  "fia-law-and-compliance-division-conference-2027": {
+   "hash": "2ad77f3aa274c713",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec2lRx2wXBe0vzpN",
+    "title": "FIA Law & Compliance Division Conference 2027",
+    "description": "FIA conference for the cleared derivatives and futures industry, May 10–12, 2027 in Washington, DC.",
+    "start_date": "2027-05-10",
+    "end_date": "2027-05-12",
+    "venue_address": "Washington, DC",
+    "city": "Washington DC",
+    "organizer": "FIA",
+    "industry": "Legal",
+    "is_free": false,
+    "registration_url": "https://www.fia.org/events/law-compliance-division-conference",
+    "cme": false,
+    "ai": false,
+    "slug": "fia-law-and-compliance-division-conference-2027",
+    "venue_name": null
+   }
+  },
+  "world-orphan-drug-congress-usa-2027": {
+   "hash": "cee212255b368379",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recqcRzly0vfpdkPs",
+    "title": "World Orphan Drug Congress USA 2027",
+    "description": "World Orphan Drug Congress USA is the leading rare disease event advancing orphan drug development, clinical trials, regulatory strategy, market access, and patient advocacy. Join biotechs, pharma, payers, and regulators to",
+    "start_date": "2027-05-11",
+    "end_date": "2027-05-12",
+    "venue_name": "Thomas M. Menino Convention & Exhibition Center",
+    "venue_address": "Boston",
+    "city": "Boston",
+    "organizer": "Terrapinn",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/world-orphan-drug-congress-usa",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11161.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "world-orphan-drug-congress-usa-2027"
+   }
+  },
+  "advertising-day-on-the-hill-2027": {
+   "hash": "693e3acac7dcf45f",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recJpjwcf4CImExfP",
+    "title": "2027 Advertising Day on the Hill",
+    "start_date": "2027-05-11",
+    "city": "Washington DC",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/GOV-MAY27",
+    "cme": false,
+    "ai": false,
+    "slug": "advertising-day-on-the-hill-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "digimarcon-south-2027": {
+   "hash": "e5728bdd8b791308",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recqdR4hbpz5049tH",
+    "title": "DigiMarCon South 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in San Antonio.",
+    "start_date": "2027-05-12",
+    "end_date": "2027-05-13",
+    "venue_name": "The Westin San Antonio North Hotel",
+    "venue_address": "9821 Colonnade Blvd, San Antonio, TX",
+    "city": "San Antonio",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconsouth.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-south-2027"
+   }
+  },
+  "pri-med-irving-regional-cme-ce-medical-conference-2027": {
+   "hash": "77dc10a3d7381d54",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recVLq18YDfrj9RWk",
+    "title": "Pri-Med Irving | Regional CME/CE Medical Conference",
+    "description": "Primary care CME/CE conference. Earn up to 72 CME/CE Credits.",
+    "start_date": "2027-05-13",
+    "end_date": "2027-05-14",
+    "venue_name": null,
+    "city": "Dallas",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/regional-conference-irving",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-irving-regional-cme-ce-medical-conference-2027",
+    "venue_address": null
+   }
+  },
+  "aviation-festival-americas-2027": {
+   "hash": "de704e70fed39378",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recU7HkhSV8tySEvM",
+    "title": "Aviation Festival Americas 2027",
+    "description": "Aviation Festival Americas is a conference and an exhibition for the leaders of the region's airlines, airports and their most senior executives in charge of software, services, marketing and distribution.",
+    "start_date": "2027-05-13",
+    "end_date": "2027-05-14",
+    "venue_name": "Miami Beach Convention Center",
+    "venue_address": null,
+    "city": "Miami",
+    "organizer": "Terrapinn",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/aviation-festival-americas",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11139.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "aviation-festival-americas-2027"
+   }
+  },
+  "ana-brand-masters-conference-2027": {
+   "hash": "01976d423f3b785f",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec9i7OwCk9CyN01E",
+    "title": "2027 ANA Brand Masters Conference",
+    "start_date": "2027-05-17",
+    "city": "Los Angeles",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/BIC-MAY27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-brand-masters-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "digimarcon-north-2027": {
+   "hash": "45b3a9f6b3e997c7",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recLsNyJK3B14CmBL",
+    "title": "DigiMarCon North 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Minneapolis.",
+    "start_date": "2027-05-20",
+    "venue_name": "Hyatt Regency Minneapolis Hotel",
+    "venue_address": "1300 Nicollet Mall, Minneapolis, MN",
+    "city": "Minneapolis",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconnorth.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-north-2027"
+   }
+  },
+  "ana-masters-of-b2b-conference-2027": {
+   "hash": "df5f47fadca38a52",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recuxKKiop9txawDi",
+    "title": "2027 ANA Masters of B2B Conference",
+    "start_date": "2027-05-24",
+    "city": "Chicago",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/B2BANC-MAY27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-masters-of-b2b-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "digimarcon-midwest-2027": {
+   "hash": "0760337ec264a239",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recJ1Og5JU7Gxxs3q",
+    "title": "DigiMarCon Midwest 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Chicago.",
+    "start_date": "2027-05-25",
+    "end_date": "2027-05-26",
+    "venue_name": "Soldier Field Stadium",
+    "venue_address": "1410 Museum Campus Dr, Chicago, IL",
+    "city": "Chicago",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconmidwest.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-midwest-2027"
+   }
+  },
+  "digimarcon-great-lakes-2027": {
+   "hash": "382a9ceb267fa9ee",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recDFrxflWImA7uUq",
+    "title": "DigiMarCon Great Lakes 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Detroit.",
+    "start_date": "2027-06-02",
+    "venue_name": "The Westin Book Cadillac Detroit Hotel",
+    "venue_address": "1114 Washington Blvd, Detroit, MI",
+    "city": "Detroit",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarcongreatlakes.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-great-lakes-2027"
+   }
+  },
+  "digimarcon-mid-south-2027": {
+   "hash": "32f935f7c7c29fe7",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recL42atcl1Uuxx0v",
+    "title": "DigiMarCon Mid-South",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Nashville.",
+    "start_date": "2027-06-03",
+    "end_date": "2027-06-04",
+    "venue_name": "Omni Nashville Hotel",
+    "venue_address": "250 Rep. John Lewis Way S, Nashville, TN",
+    "city": "Nashville",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconmidsouth.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-mid-south-2027"
+   }
+  },
+  "digimarcon-south-atlantic-2027": {
+   "hash": "d54d3e0fb0106465",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recpFmnqTtrVwugf6",
+    "title": "DigiMarCon South Atlantic 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Charlotte.",
+    "start_date": "2027-06-04",
+    "venue_name": "The Westin Charlotte Hotel",
+    "venue_address": "601 S College St, Charlotte, NC",
+    "city": "Charlotte",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconsouthatlantic.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-south-atlantic-2027"
+   }
+  },
+  "digimarcon-southeast-2027": {
+   "hash": "303d82da027fc807",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recCuJIl0wVLdbNjr",
+    "title": "DigiMarCon Southeast 2027",
+    "description": "DigiMarCon digital marketing, media and advertising conference in Atlanta.",
+    "start_date": "2027-06-08",
+    "venue_name": "The Westin Peachtree Plaza Atlanta Hotel",
+    "venue_address": "210 Peachtree St NW, Atlanta, GA",
+    "city": "Atlanta",
+    "organizer": "DigiMarCon",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://digimarconsoutheast.com",
+    "cme": false,
+    "ai": false,
+    "slug": "digimarcon-southeast-2027"
+   }
+  },
+  "wealth-management-edge-2027": {
+   "hash": "2c7729773b5c2d79",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recZmyJh5iCbuFAoa",
+    "title": "Wealth Management EDGE 2027",
+    "description": "Large US gathering of RIAs and senior wealth advisors, with sessions on investment strategy, technology and practice growth.",
+    "start_date": "2027-06-08",
+    "end_date": "2027-06-10",
+    "venue_name": "The Boca Raton",
+    "city": "Boca Raton",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://informaconnect.com/edge/",
+    "cme": false,
+    "ai": false,
+    "slug": "wealth-management-edge-2027",
+    "venue_address": null
+   }
+  },
+  "fintech-and-insurtech-generations-2027": {
+   "hash": "ab6c1ee7c9e860f4",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recWK35GuQ3DvyY2F",
+    "title": "Fintech & Insurtech Generations 2027",
+    "description": "Anchor conference of Charlotte Fintech Week for fintech and insurtech entrepreneurs, investors and financial services leaders.",
+    "start_date": "2027-06-09",
+    "end_date": "2027-06-09",
+    "city": "Charlotte",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://generations.global/",
+    "cme": false,
+    "ai": false,
+    "slug": "fintech-and-insurtech-generations-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "pri-med-southwest-2027": {
+   "hash": "ee3e8f5faf4daa37",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recHH5KJveVzaUAR1",
+    "title": "Pri-Med Southwest",
+    "description": "Primary care CME/CE conference. Earn up to 18.50 CME/CE Credits.",
+    "start_date": "2027-06-28",
+    "end_date": "2027-06-30",
+    "city": "Houston",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/southwest",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-southwest-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "ana-digital-and-social-conference-2027": {
+   "hash": "7cf60292c26024e0",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recYTOLSaM6y45zVk",
+    "title": "2027 ANA Digital & Social Conference",
+    "start_date": "2027-07-12",
+    "city": "Los Angeles",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/DSMC-JUL27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-digital-and-social-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "bitcoin-2027": {
+   "hash": "b89ec11859eccbc0",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recUqrc6HVEhwVMh4",
+    "title": "Bitcoin 2027",
+    "description": "BTC Inc's flagship Bitcoin conference returns to Nashville after two years in Las Vegas. Venue, speakers and programme are still to be announced.",
+    "start_date": "2027-07-15",
+    "end_date": "2027-07-17",
+    "city": "Nashville",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://conference.b.tc/",
+    "cme": false,
+    "ai": false,
+    "slug": "bitcoin-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "pri-med-charleston-regional-cme-ce-medical-conference-2027": {
+   "hash": "01b5e75326411cbf",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recK4JtON31q8DT8t",
+    "title": "Pri-Med Charleston| Regional CME/CE Medical Conference",
+    "description": "Primary care CME/CE conference. Earn up to 13.00 CME/CE Credits.",
+    "start_date": "2027-07-22",
+    "end_date": "2027-07-23",
+    "venue_name": null,
+    "city": "Charleston",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/regional-conference-charleston",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-charleston-regional-cme-ce-medical-conference-2027",
+    "venue_address": null
+   }
+  },
+  "ai4-artificial-intelligence-conference-2027": {
+   "hash": "1415ef1e50921581",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recqcgTpMl9vvPM9o",
+    "title": "Ai4: Artificial Intelligence Conference 2027",
+    "description": "Ai4: Artificial Intelligence Conference — a leading artificial intelligence conference in Las Vegas, for AI practitioners, engineers, leaders and investors.",
+    "start_date": "2027-08-02",
+    "end_date": "2027-08-05",
+    "venue_name": "MGM Grand",
+    "city": "Las Vegas",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://ai4.io/vegas/",
+    "cme": false,
+    "ai": true,
+    "slug": "ai4-artificial-intelligence-conference-2027",
+    "venue_address": null
+   }
+  },
+  "pri-med-philadelphia-regional-cme-ce-medical-conference-2027": {
+   "hash": "635b6c2e5b400f12",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recd7L4TVPWMY6PSt",
+    "title": "Pri-Med Philadelphia | Regional CME/CE Medical Conference",
+    "description": "Primary care CME/CE conference. Earn up to 13.00 CME/CE Credits.",
+    "start_date": "2027-08-10",
+    "end_date": "2027-08-11",
+    "venue_name": null,
+    "city": "Philadelphia",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/regional-conference-philadelphia",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-philadelphia-regional-cme-ce-medical-conference-2027",
+    "venue_address": null
+   }
+  },
+  "pri-med-tampa-regional-cme-ce-medical-conference-2027": {
+   "hash": "0702742e412830cb",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reciNfHWJttRU0EzW",
+    "title": "Pri-Med Tampa | Regional CME/CE Medical Conference",
+    "description": "Primary care CME/CE conference. Earn up to 12.50 CME/CE Credits.",
+    "start_date": "2027-08-24",
+    "end_date": "2027-08-25",
+    "venue_name": null,
+    "city": "Tampa",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/regional-conference-tampa",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-tampa-regional-cme-ce-medical-conference-2027",
+    "venue_address": null
+   }
+  },
+  "ai-infra-summit-2027": {
+   "hash": "7ddde54f7bc5b2d3",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recRf8nbqs6Uhe2Y9",
+    "title": "AI Infra Summit 2027",
+    "description": "AI Infra Summit — a leading artificial intelligence conference in Santa Clara, for AI practitioners, engineers, leaders and investors.",
+    "start_date": "2027-08-30",
+    "end_date": "2027-09-02",
+    "venue_name": "Santa Clara Convention Center",
+    "city": "Santa Clara",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://ai-infra-summit.com/",
+    "cme": false,
+    "ai": true,
+    "slug": "ai-infra-summit-2027",
+    "venue_address": null
+   }
+  },
+  "tech-in-gov-america-2027": {
+   "hash": "e91dfc45695c1b31",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recJfn2WHTaCyq5DR",
+    "title": "Tech in Gov America 2027",
+    "description": "The Annual Meeting-Of-The-Minds for 1000’s of Technology Leaders across Federal, State and Local Government",
+    "start_date": "2027-09-01",
+    "end_date": "2027-09-02",
+    "venue_name": "Walter E Washington Convention Center",
+    "venue_address": "Washington DC",
+    "city": "Washington DC",
+    "organizer": "Terrapinn",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/technology-in-government-america",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11174.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "tech-in-gov-america-2027"
+   }
+  },
+  "biotechx-usa-2027": {
+   "hash": "3b482703c6d3841c",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec9N6dkpKT7yFkji",
+    "title": "BioTechX USA 2027",
+    "description": "America’s leading congress for diagnostics, precision medicine, and digital transformation in pharmaceutical development and healthcare. Join 1500+ leaders in Boston to explore breakthroughs in multiomic data, AI, genomics, and digital health in the",
+    "start_date": "2027-09-08",
+    "end_date": "2027-09-09",
+    "venue_name": "Hynes Convention Center",
+    "venue_address": "Boston",
+    "city": "Boston",
+    "organizer": "Terrapinn",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/biotechxusa",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11170.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "biotechx-usa-2027"
+   }
+  },
+  "ana-measurement-and-analytics-conference-2027": {
+   "hash": "347c9e3009f6984b",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recgbUwQwT9bFuAZH",
+    "title": "2027 ANA Measurement & Analytics Conference",
+    "start_date": "2027-09-13",
+    "city": "Chicago",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/ROI-SEP27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-measurement-and-analytics-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "finovatefall-2027": {
+   "hash": "238a13085a7d5612",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recCj5WkZt1lqFWJd",
+    "title": "FinovateFall 2027",
+    "description": "Fintech conference known for its live demo format, bringing together banks, fintechs and investors in New York.",
+    "start_date": "2027-09-13",
+    "end_date": "2027-09-15",
+    "venue_name": "New York Marriott Marquis Times Square",
+    "city": "New York",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://informaconnect.com/finovatefall/",
+    "cme": false,
+    "ai": false,
+    "slug": "finovatefall-2027",
+    "venue_address": null
+   }
+  },
+  "world-epa-congress-usa-2027": {
+   "hash": "7aebbb1b37b25811",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recNzMNzOUIXY2H9o",
+    "title": "World EPA Congress USA 2027",
+    "description": "Evidence, Pricing and Access is USA’s largest congress in market access, pricing and evidence featuring 250 speakers, multiple streams and over 1500 attendees from pharma, biotech and Payers/ HTA’s.",
+    "start_date": "2027-09-14",
+    "end_date": "2027-09-15",
+    "venue_name": "Hynes Convention Center",
+    "venue_address": "Boston",
+    "city": "Boston",
+    "organizer": "Terrapinn",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/world-evidence-pricing-access-congress-us",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11132.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "world-epa-congress-usa-2027"
+   }
+  },
+  "pri-med-atlanta-regional-cme-ce-conference-2027": {
+   "hash": "537c766151c8c64a",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec9h7ZRSrz5mtCm4",
+    "title": "Pri-Med Atlanta - Regional CME/CE Conference",
+    "description": "Primary care CME/CE conference. Earn up to 4 CME/CE Credits.",
+    "start_date": "2027-09-16",
+    "end_date": "2027-09-17",
+    "venue_name": null,
+    "city": "Atlanta",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/regional-conference-atlanta",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-atlanta-regional-cme-ce-conference-2027",
+    "venue_address": null
+   }
+  },
+  "ana-ai-and-technology-for-marketers-conference-2027": {
+   "hash": "f6f7289e9a2d97db",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec4KPAsT4BAhhYR4",
+    "title": "2027 ANA AI and Technology for Marketers Conference",
+    "start_date": "2027-10-06",
+    "city": "Los Angeles",
+    "organizer": "ANA",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/MFM-OCT27",
+    "cme": false,
+    "ai": true,
+    "slug": "ana-ai-and-technology-for-marketers-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "ana-media-conference-2027": {
+   "hash": "8b9280261951c847",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec8trEoEIZEJjRPO",
+    "title": "2027 ANA Media Conference",
+    "start_date": "2027-10-06",
+    "city": "Los Angeles",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/MLC-JUN27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-media-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "the-ai-conference-2027": {
+   "hash": "688ddd877d83562e",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recU4G9rg7kzmcl32",
+    "title": "The AI Conference 2027",
+    "description": "The AI Conference — a leading artificial intelligence conference in San Francisco, for AI practitioners, engineers, leaders and investors.",
+    "start_date": "2027-10-12",
+    "end_date": "2027-10-14",
+    "city": "San Francisco",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://aiconference.com/",
+    "cme": false,
+    "ai": true,
+    "slug": "the-ai-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "fincon-2027": {
+   "hash": "394275238d1c2d79",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recIFv8uYdnoiFKh2",
+    "title": "FinCon 2027",
+    "description": "Annual conference for financial content creators, media and brands in personal finance and investing.",
+    "start_date": "2027-10-18",
+    "end_date": "2027-10-20",
+    "venue_name": "Marriott Dallas Allen Hotel & Convention Center",
+    "city": "Allen (Dallas)",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://finconexpo.com/",
+    "cme": false,
+    "ai": false,
+    "slug": "fincon-2027",
+    "venue_address": null
+   }
+  },
+  "fia-futures-and-options-expo-2027": {
+   "hash": "7aa3e462fbfe1362",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recZe9zGNSPbK6IEA",
+    "title": "FIA Futures & Options Expo 2027",
+    "description": "FIA conference for the cleared derivatives and futures industry, October 19-21, 2027 in Chicago, IL.",
+    "start_date": "2027-10-19",
+    "end_date": "2027-10-21",
+    "venue_address": "Chicago, IL",
+    "city": "Chicago",
+    "organizer": "FIA",
+    "industry": "Finance",
+    "is_free": false,
+    "registration_url": "https://www.fia.org/events/futures-options-expo",
+    "cme": false,
+    "ai": false,
+    "slug": "fia-futures-and-options-expo-2027",
+    "venue_name": null
+   }
+  },
+  "pri-med-east-2027": {
+   "hash": "a05b7b300b368b92",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec1uquoViQmtdlUb",
+    "title": "Pri-Med East",
+    "description": "Primary care CME/CE conference. Earn up to 19.00 CME/CE Credits.",
+    "start_date": "2027-10-20",
+    "end_date": "2027-10-22",
+    "city": "Boston",
+    "organizer": "Pri-Med",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.pri-med.com/cme-conferences/east",
+    "cme": true,
+    "ai": false,
+    "slug": "pri-med-east-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "ana-masters-of-advertising-law-conference-2027": {
+   "hash": "d7540750fea9b925",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recK8IrgiL0F2pLBa",
+    "title": "2027 ANA Masters of Advertising Law Conference",
+    "start_date": "2027-11-15",
+    "city": "Austin",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/BAALAW-NOV27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-masters-of-advertising-law-conference-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
+  },
+  "advanced-therapies-usa-2027": {
+   "hash": "30126a7d06640665",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recNx4IJqCOrmL9A5",
+    "title": "Advanced Therapies USA 2027",
+    "description": "The Advanced Therapies Congress is America's most exciting cell and gene therapy conference and exhibition. The event is designed for the leaders of pioneering ATMP companies and their most senior executives in charge of the latest tech and strategie",
+    "start_date": "2027-11-16",
+    "end_date": "2027-11-17",
+    "venue_name": "Hynes Convention Center",
+    "venue_address": "Boston",
+    "city": "Boston",
+    "organizer": "Terrapinn",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/advanced-therapies-usa",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11173.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "advanced-therapies-usa-2027"
+   }
+  },
+  "world-patient-safety-congress-americas-2027": {
+   "hash": "af0b46f716513ba4",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recyDZ0OLuQZj4X50",
+    "title": "World Patient Safety Congress Americas 2027",
+    "description": "From early-stage safety assessments to post-market safety monitoring, the World Patient Safety Congress Americas spans the entire spectrum of drug safety. It is where scientific innovation, regulatory frameworks, and industry collaboration intersect",
+    "start_date": "2027-11-17",
+    "end_date": "2027-11-18",
+    "venue_name": "Thomas M.Menino Convention & Exhibition Center",
+    "venue_address": "Boston",
+    "city": "Boston",
+    "organizer": "Terrapinn",
+    "industry": "Healthcare",
+    "is_free": false,
+    "registration_url": "https://www.terrapinn.com/conference/world-patient-safety-congress-us",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11182.gif",
+    "cme": false,
+    "ai": false,
+    "slug": "world-patient-safety-congress-americas-2027"
+   }
+  }
+ }
+}

@@ -799,3 +799,11 @@ body.cx-page .faq-cta .btn:hover { background: var(--cx-grad); transform: transl
 }
 .cx-card-foot { margin-top: auto; width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
 .cx-card-foot .cx-card-link { margin-top: 0; }
+
+/* /usa/ static "Browse by category & city" links (built at deploy) */
+.cx-browse-home { margin: 36px 0 0; }
+.cx-browse-home h2 { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #0F5A43; margin: 0 0 14px; }
+.cx-browse-home ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.cx-browse-home a { display: inline-block; padding: 10px 16px; border-radius: 999px; background: #fff; color: #0B1426; font-weight: 600; font-size: 14px; text-decoration: none; box-shadow: 0 4px 14px rgba(11,20,38,.06); }
+.cx-browse-home a:hover { color: #0F5A43; }
+a.cx-card { text-decoration: none; color: inherit; }
