@@ -58,8 +58,10 @@ class ANAScraper extends BaseScraper {
     });
 
     logger.info(this.name, `Found ${rawEvents.length} conference events`);
+    this.foundCount = rawEvents.length;
 
     const events = [];
+    const seenHref = new Set(); // the calendar lists some conferences twice under different names
 
     for (const raw of rawEvents) {
       // Skip virtual events
@@ -67,31 +69,42 @@ class ANAScraper extends BaseScraper {
         logger.info(this.name, `Skipping virtual event: ${raw.title}`);
         continue;
       }
+      if (raw.href && seenHref.has(raw.href)) {
+        logger.info(this.name, `Skipping duplicate listing: ${raw.title}`);
+        continue;
+      }
+      if (raw.href) seenHref.add(raw.href);
 
-      const city = this.detectCity(raw.locationText + ' ' + raw.fullText);
+      // Event page: official title, exact dates, venue, address and description
+      const d = raw.href ? await this.fetchDetails(raw.href) : {};
+
+      const city = d.city || this.detectCity(raw.locationText + ' ' + raw.fullText);
       if (!city) {
-        logger.info(this.name, `Skipping non-target city: ${raw.title} (${raw.locationText})`);
+        logger.info(this.name, `Skipping event without a city: ${raw.title} (${raw.locationText})`);
         continue;
       }
 
-      const { startDate, endDate } = this.parseDateRange(raw.dateText + ' ' + raw.fullText);
+      const listed = this.parseDateRange(raw.dateText + ' ' + raw.fullText);
+      const startDate = d.startDate || listed.startDate;
+      const endDate = d.endDate || listed.endDate;
+      const title = d.title || raw.title;
 
-      const slug = raw.title
+      const slug = title
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '')
         .substring(0, 80);
 
       events.push({
-        title: raw.title,
-        description: '',
+        title,
+        description: d.description || this.factualDescription(title, { city, venue: d.venue, virtual: d.virtual }),
         start_date: startDate,
         end_date: endDate,
-        venue_name: null,
-        venue_address: null,
+        venue_name: d.venue || null,
+        venue_address: d.address || null,
         city,
         organizer: 'ANA',
-        industry: classifyIndustry(raw.title, 'Marketing'),
+        industry: classifyIndustry(title, 'Marketing'),
         is_free: false,
         registration_url: raw.href || LISTING_URL,
         image_url: null,
@@ -99,10 +112,74 @@ class ANAScraper extends BaseScraper {
         source_event_id: `ana-${slug}`,
       });
 
-      logger.info(this.name, `Added: ${raw.title} (${city})`);
+      logger.info(this.name, `Added: ${title} (${city}${d.venue ? ', ' + d.venue : ''})`);
     }
 
     return events;
+  }
+
+  // Read an ANA conference page. Two layouts exist:
+  //  - classic: "WHEN Start: Wednesday, October 6, 2027 ... End: Friday, October 8, 2027 WHERE <venue> <street> <City, ST 90067>"
+  //  - new: "April 12–14 | Miami Beach, Fla. and Virtual" plus a meta description
+  async fetchDetails(url) {
+    try {
+      await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await this.page.waitForTimeout(1500);
+      const r = await this.page.evaluate(() => ({
+        docTitle: document.title,
+        meta: (document.querySelector('meta[name="description"]') || {}).content || (document.querySelector('meta[property="og:description"]') || {}).content || '',
+        lines: document.body.innerText.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 120),
+      }));
+      const text = r.lines.join(' \n ');
+      const out = {};
+
+      const t = r.docTitle.split('|')[0].trim();
+      if (/^20\d{2}\s/.test(t) && t.length > 10) out.title = t;
+
+      const toIso = s => { const dt = new Date(`${s} 12:00 UTC`); return isNaN(dt) ? null : dt.toISOString().slice(0, 10); };
+      const start = text.match(/Start:\s*\w+,\s*([A-Za-z]+ \d{1,2}, \d{4})/);
+      const end = text.match(/End:\s*\w+,\s*([A-Za-z]+ \d{1,2}, \d{4})/);
+      if (start) out.startDate = toIso(start[1]);
+      if (end) out.endDate = toIso(end[1]);
+
+      const w = r.lines.findIndex(l => /^WHERE$/i.test(l));
+      if (w >= 0) {
+        const block = r.lines.slice(w + 1, w + 6);
+        const ci = block.findIndex(l => /,\s*[A-Z]{2}\s+\d{5}/.test(l));
+        if (ci >= 1) {
+          out.venue = block[0];
+          out.address = block.slice(1, ci + 1).join(', ');
+          out.city = this.normalizeCity(block[ci].replace(/,\s*[A-Z]{2}\s+\d{5}.*$/, ''));
+        }
+      }
+      if (!out.city) {
+        const nw = text.match(/\|\s*([A-Za-z .]+?),\s*(?:[A-Z][a-z]{1,4}\.?|[A-Z]{2})\b/);
+        if (nw) out.city = this.normalizeCity(nw[1]);
+      }
+
+      out.virtual = /virtual registration|and virtual/i.test(text);
+      if (r.meta && r.meta.length >= 60) out.description = r.meta.trim();
+      return out;
+    } catch (err) {
+      logger.warn(this.name, `Could not read ${url}: ${String(err.message).split('\n')[0]}`);
+      return {};
+    }
+  }
+
+  // Facts-only description when the page has none (no invented claims)
+  factualDescription(title, { city, venue, virtual }) {
+    const name = title.replace(/^20\d{2}\s+/, '');
+    const where = venue ? `at ${venue}, ${city}` : `in ${city}`;
+    return `${name} is an industry conference from the ANA (Association of National Advertisers) held ${where}${virtual ? ', with in-person and virtual registration' : ''}.`;
+  }
+
+  normalizeCity(text) {
+    const t = String(text || '').trim();
+    const lower = t.toLowerCase();
+    if (/new york|manhattan|brooklyn/.test(lower)) return 'New York';
+    if (/^washington/.test(lower)) return 'Washington DC';
+    if (/miami/.test(lower)) return 'Miami';
+    return t || null;
   }
 
   parseDateRange(text) {
@@ -151,7 +228,7 @@ class ANAScraper extends BaseScraper {
     const lower = (text || '').toLowerCase();
     if (lower.includes('austin')) return 'Austin';
     if (lower.includes('san francisco') || lower.includes(' sf')) return 'San Francisco';
-    if (lower.includes('san diego')) return 'Los Angeles';
+    if (lower.includes('san diego')) return 'San Diego';
     if (lower.includes('new york') || lower.includes('nyc') || lower.includes('manhattan')) return 'New York';
     if (lower.includes('brooklyn')) return 'Brooklyn';
     if (lower.includes('los angeles') || lower.includes(' la,') || lower.includes(' la ')) return 'Los Angeles';
@@ -161,7 +238,7 @@ class ANAScraper extends BaseScraper {
     if (lower.includes('denver')) return 'Denver';
     if (lower.includes('boston')) return 'Boston';
     if (lower.includes('washington') || lower.includes(' dc') || lower.includes('oxon hill') || lower.includes('national harbor')) return 'Washington DC';
-    if (lower.includes('nashville')) return 'Austin'; // closest major city mapping
+    if (lower.includes('nashville')) return 'Nashville'; // keep the real city
     return null;
   }
 }
