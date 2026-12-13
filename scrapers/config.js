@@ -26,7 +26,7 @@ module.exports = {
     ams:           { enabled: true },
     clio:          { enabled: false }, // Cloudflare bot check blocks all automated access (Dec 2026)
     startupgrind:  { enabled: false }, // local chapter meetups — same brand rule as Meetup/Luma
-    uschamber:          { enabled: true },
+    uschamber:          { enabled: false }, // returned 0 items Dec 2026; only ever produced 1 reception listing
     allconferencealert: { enabled: false }, // Cloudflare bot check
     legalweek:          { enabled: true },
     digimarcon:         { enabled: true },
