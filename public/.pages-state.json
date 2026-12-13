@@ -429,11 +429,12 @@
    }
   },
   "masters-of-in-house-agency-conference-2027": {
-   "hash": "916d749c4b51337d",
+   "hash": "52468d71fd81b8a6",
    "lastmod": "2026-12-13",
    "data": {
     "id": "recSzB74HGH3u5vFm",
     "title": "2027 Masters of In-House Agency Conference",
+    "description": "The 2027 ANA Masters of In-House Agency Conference, April 12–14 in Miami Beach, Fla. brings in-house leaders and their partners together to show how they integrate data, strategy, creativity, and technology to drive measurable business outcomes and build enduring brands.",
     "start_date": "2027-04-12",
     "city": "Miami",
     "organizer": "ANA",
@@ -550,13 +551,14 @@
    }
   },
   "ana-masters-of-data-conference-2027": {
-   "hash": "547a2233b0272766",
+   "hash": "ec3b613f9ff4e9c3",
    "lastmod": "2026-12-13",
    "data": {
     "id": "recx5v0M8CKCThaLy",
     "title": "2027 ANA Masters of Data Conference",
+    "description": "At the 2027 ANA Masters of Data Conference, April 26–28 in San Diego, leading marketing, data, analytics, AI, measurement, and governance executives will come together to shape what's next.",
     "start_date": "2027-04-26",
-    "city": "Los Angeles",
+    "city": "San Diego",
     "organizer": "ANA",
     "industry": "Marketing",
     "is_free": false,
@@ -693,12 +695,16 @@
    }
   },
   "advertising-day-on-the-hill-2027": {
-   "hash": "693e3acac7dcf45f",
+   "hash": "ec93bf39dbdbde09",
    "lastmod": "2026-12-13",
    "data": {
     "id": "recJpjwcf4CImExfP",
     "title": "2027 Advertising Day on the Hill",
+    "description": "Advertising Day on the Hill is an industry conference from the ANA (Association of National Advertisers) held at Venable LLP, Washington DC.",
     "start_date": "2027-05-11",
+    "end_date": "2027-05-12",
+    "venue_name": "Venable LLP",
+    "venue_address": "600 Massachusetts Avenue, NW, Washington, DC 20001",
     "city": "Washington DC",
     "organizer": "ANA",
     "industry": "Marketing",
@@ -706,9 +712,7 @@
     "registration_url": "https://www.ana.net/conference/show/id/GOV-MAY27",
     "cme": false,
     "ai": false,
-    "slug": "advertising-day-on-the-hill-2027",
-    "venue_name": null,
-    "venue_address": null
+    "slug": "advertising-day-on-the-hill-2027"
    }
   },
   "digimarcon-south-2027": {
@@ -754,14 +758,14 @@
    }
   },
   "aviation-festival-americas-2027": {
-   "hash": "de704e70fed39378",
+   "hash": "207e9cb1c391a2ae",
    "lastmod": "2026-12-13",
    "data": {
     "id": "recU7HkhSV8tySEvM",
     "title": "Aviation Festival Americas 2027",
     "description": "Aviation Festival Americas is a conference and an exhibition for the leaders of the region's airlines, airports and their most senior executives in charge of software, services, marketing and distribution.",
-    "start_date": "2027-05-13",
-    "end_date": "2027-05-14",
+    "start_date": "2027-05-12",
+    "end_date": "2027-05-13",
     "venue_name": "Miami Beach Convention Center",
     "venue_address": null,
     "city": "Miami",
@@ -776,22 +780,24 @@
    }
   },
   "ana-brand-masters-conference-2027": {
-   "hash": "01976d423f3b785f",
+   "hash": "e2d2d4440f619add",
    "lastmod": "2026-12-13",
    "data": {
     "id": "rec9i7OwCk9CyN01E",
     "title": "2027 ANA Brand Masters Conference",
+    "description": "ANA Brand Masters Conference is an industry conference from the ANA (Association of National Advertisers) held at Manchester Grand Hyatt San Diego, San Diego, with in-person and virtual registration.",
     "start_date": "2027-05-17",
-    "city": "Los Angeles",
+    "end_date": "2027-05-19",
+    "venue_name": "Manchester Grand Hyatt San Diego",
+    "venue_address": "1 Market Pl, San Diego, CA 92101",
+    "city": "San Diego",
     "organizer": "ANA",
     "industry": "Marketing",
     "is_free": false,
     "registration_url": "https://www.ana.net/conference/show/id/BIC-MAY27",
     "cme": false,
     "ai": false,
-    "slug": "ana-brand-masters-conference-2027",
-    "venue_name": null,
-    "venue_address": null
+    "slug": "ana-brand-masters-conference-2027"
    }
   },
   "digimarcon-north-2027": {
@@ -815,12 +821,16 @@
    }
   },
   "ana-masters-of-b2b-conference-2027": {
-   "hash": "df5f47fadca38a52",
+   "hash": "384b60f691032d4f",
    "lastmod": "2026-12-13",
    "data": {
     "id": "recuxKKiop9txawDi",
     "title": "2027 ANA Masters of B2B Conference",
+    "description": "ANA Masters of B2B Conference is an industry conference from the ANA (Association of National Advertisers) held at Marriott Chicago Downtown Magnificent Mile, Chicago, with in-person and virtual registration.",
     "start_date": "2027-05-24",
+    "end_date": "2027-05-26",
+    "venue_name": "Marriott Chicago Downtown Magnificent Mile",
+    "venue_address": "540 N Michigan Avenue, Chicago, IL 60611",
     "city": "Chicago",
     "organizer": "ANA",
     "industry": "Marketing",
@@ -828,9 +838,7 @@
     "registration_url": "https://www.ana.net/conference/show/id/B2BANC-MAY27",
     "cme": false,
     "ai": false,
-    "slug": "ana-masters-of-b2b-conference-2027",
-    "venue_name": null,
-    "venue_address": null
+    "slug": "ana-masters-of-b2b-conference-2027"
    }
   },
   "digimarcon-midwest-2027": {
@@ -1183,12 +1191,16 @@
    }
   },
   "ana-measurement-and-analytics-conference-2027": {
-   "hash": "347c9e3009f6984b",
+   "hash": "34af805717d5be9a",
    "lastmod": "2026-12-13",
    "data": {
     "id": "recgbUwQwT9bFuAZH",
     "title": "2027 ANA Measurement & Analytics Conference",
+    "description": "ANA Measurement & Analytics Conference is an industry conference from the ANA (Association of National Advertisers) held at Marriott Chicago Downtown Magnificent Mile, Chicago, with in-person and virtual registration.",
     "start_date": "2027-09-13",
+    "end_date": "2027-09-15",
+    "venue_name": "Marriott Chicago Downtown Magnificent Mile",
+    "venue_address": "540 N Michigan Avenue, Chicago, IL 60611",
     "city": "Chicago",
     "organizer": "ANA",
     "industry": "Marketing",
@@ -1196,9 +1208,7 @@
     "registration_url": "https://www.ana.net/conference/show/id/ROI-SEP27",
     "cme": false,
     "ai": false,
-    "slug": "ana-measurement-and-analytics-conference-2027",
-    "venue_name": null,
-    "venue_address": null
+    "slug": "ana-measurement-and-analytics-conference-2027"
    }
   },
   "finovatefall-2027": {
@@ -1265,31 +1275,37 @@
    }
   },
   "ana-ai-and-technology-for-marketers-conference-2027": {
-   "hash": "f6f7289e9a2d97db",
+   "hash": "08fbab2a087cecd3",
    "lastmod": "2026-12-13",
    "data": {
     "id": "rec4KPAsT4BAhhYR4",
     "title": "2027 ANA AI and Technology for Marketers Conference",
-    "start_date": "2027-10-06",
-    "city": "Los Angeles",
+    "description": "ANA AI and Technology for Marketers Conference is an industry conference from the ANA (Association of National Advertisers) held at Arizona Biltmore, Phoenix, with in-person and virtual registration.",
+    "start_date": "2027-06-07",
+    "end_date": "2027-06-09",
+    "venue_name": "Arizona Biltmore",
+    "venue_address": "2400 E. Missouri Avenue, Phoenix, AZ 85016",
+    "city": "Phoenix",
     "organizer": "ANA",
     "industry": "Tech & AI",
     "is_free": false,
     "registration_url": "https://www.ana.net/conference/show/id/MFM-OCT27",
     "cme": false,
     "ai": true,
-    "slug": "ana-ai-and-technology-for-marketers-conference-2027",
-    "venue_name": null,
-    "venue_address": null
+    "slug": "ana-ai-and-technology-for-marketers-conference-2027"
    }
   },
   "ana-media-conference-2027": {
-   "hash": "8b9280261951c847",
+   "hash": "17b44f8403397454",
    "lastmod": "2026-12-13",
    "data": {
     "id": "rec8trEoEIZEJjRPO",
     "title": "2027 ANA Media Conference",
+    "description": "ANA Media Conference is an industry conference from the ANA (Association of National Advertisers) held at Fairmont Century Plaza, Los Angeles, with in-person and virtual registration.",
     "start_date": "2027-10-06",
+    "end_date": "2027-10-08",
+    "venue_name": "Fairmont Century Plaza",
+    "venue_address": "2025 Avenue of the Stars, Los Angeles, CA 90067",
     "city": "Los Angeles",
     "organizer": "ANA",
     "industry": "Marketing",
@@ -1297,9 +1313,7 @@
     "registration_url": "https://www.ana.net/conference/show/id/MLC-JUN27",
     "cme": false,
     "ai": false,
-    "slug": "ana-media-conference-2027",
-    "venue_name": null,
-    "venue_address": null
+    "slug": "ana-media-conference-2027"
    }
   },
   "the-ai-conference-2027": {
@@ -1385,22 +1399,24 @@
    }
   },
   "ana-masters-of-advertising-law-conference-2027": {
-   "hash": "d7540750fea9b925",
+   "hash": "bb6839013e5b74cf",
    "lastmod": "2026-12-13",
    "data": {
     "id": "recK8IrgiL0F2pLBa",
     "title": "2027 ANA Masters of Advertising Law Conference",
+    "description": "ANA Masters of Advertising Law Conference is an industry conference from the ANA (Association of National Advertisers) held at Omni Nashville Hotel, Nashville.",
     "start_date": "2027-11-15",
-    "city": "Austin",
+    "end_date": "2027-11-17",
+    "venue_name": "Omni Nashville Hotel",
+    "venue_address": "250 Rep. John Lewis Way S, Nashville, TN 37203",
+    "city": "Nashville",
     "organizer": "ANA",
     "industry": "Marketing",
     "is_free": false,
     "registration_url": "https://www.ana.net/conference/show/id/BAALAW-NOV27",
     "cme": false,
     "ai": false,
-    "slug": "ana-masters-of-advertising-law-conference-2027",
-    "venue_name": null,
-    "venue_address": null
+    "slug": "ana-masters-of-advertising-law-conference-2027"
    }
   },
   "advanced-therapies-usa-2027": {
@@ -1445,6 +1461,89 @@
     "cme": false,
     "ai": false,
     "slug": "world-patient-safety-congress-americas-2027"
+   }
+  },
+  "ana-advertising-financial-management-conference-2027": {
+   "hash": "d8ebc89714a789b1",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recdbOPc1bIv74E2O",
+    "title": "2027 ANA Advertising Financial Management Conference",
+    "description": "ANA Advertising Financial Management Conference is an industry conference from the ANA (Association of National Advertisers) held at Grand Hyatt Scottsdale, Scottsdale, with in-person and virtual registration.",
+    "start_date": "2027-05-02",
+    "end_date": "2027-05-05",
+    "venue_name": "Grand Hyatt Scottsdale",
+    "venue_address": "7500 E. Doubletree Ranch Rd, Scottsdale, AZ 85258",
+    "city": "Scottsdale",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/AFM-MAY27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-advertising-financial-management-conference-2027"
+   }
+  },
+  "ana-masters-of-marketing-conference-2027": {
+   "hash": "6ae256aefeceee14",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recBkWPgtCgLzr3RV",
+    "title": "2027 ANA Masters of Marketing Conference",
+    "description": "ANA Masters of Marketing Conference is an industry conference from the ANA (Association of National Advertisers) held at Rosen Shingle Creek, Orlando.",
+    "start_date": "2027-10-26",
+    "end_date": "2027-10-29",
+    "venue_name": "Rosen Shingle Creek",
+    "venue_address": "9939 Universal Boulevard, Orlando, FL 32819",
+    "city": "Orlando",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/ANC-OCT27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-masters-of-marketing-conference-2027"
+   }
+  },
+  "ana-multicultural-and-inclusive-marketing-conference-2027": {
+   "hash": "5ec5218d2f2ead82",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recQ0CI3LXxWfgsor",
+    "title": "2027 ANA Multicultural and Inclusive Marketing Conference",
+    "description": "ANA Multicultural and Inclusive Marketing Conference is an industry conference from the ANA (Association of National Advertisers) held at Red Rock Resort and Spa, Las Vegas, with in-person and virtual registration.",
+    "start_date": "2027-11-09",
+    "end_date": "2027-11-11",
+    "venue_name": "Red Rock Resort and Spa",
+    "venue_address": "11011 W Charleston Blvd, Las Vegas, NV 89135",
+    "city": "Las Vegas",
+    "organizer": "ANA",
+    "industry": "Marketing",
+    "is_free": false,
+    "registration_url": "https://www.ana.net/conference/show/id/MCC-NOV27",
+    "cme": false,
+    "ai": false,
+    "slug": "ana-multicultural-and-inclusive-marketing-conference-2027"
+   }
+  },
+  "the-ai-summit-new-york-2027": {
+   "hash": "733df02a97a8b474",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recY4tifLcbmKqp4s",
+    "title": "The AI Summit New York 2027",
+    "description": "The AI Summit New York — a leading artificial intelligence conference in New York, for AI practitioners, engineers, leaders and investors.",
+    "start_date": "2027-12-08",
+    "end_date": "2027-12-09",
+    "venue_name": "Javits Center",
+    "city": "New York",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://newyork.theaisummit.com/",
+    "cme": false,
+    "ai": true,
+    "slug": "the-ai-summit-new-york-2027",
+    "venue_address": null
    }
   }
  }
