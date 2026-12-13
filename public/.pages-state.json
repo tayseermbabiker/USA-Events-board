@@ -409,25 +409,6 @@
     "venue_address": null
    }
   },
-  "ana-in-house-agency-conference-2027": {
-   "hash": "baa7c03b6fc134aa",
-   "lastmod": "2026-12-13",
-   "data": {
-    "id": "recMlKH6BBqQb4ItP",
-    "title": "2027 ANA In-House Agency Conference",
-    "start_date": "2027-04-12",
-    "city": "Miami",
-    "organizer": "ANA",
-    "industry": "Marketing",
-    "is_free": false,
-    "registration_url": "https://www.ana.net/conference/show/id/IHA-APR27",
-    "cme": false,
-    "ai": false,
-    "slug": "ana-in-house-agency-conference-2027",
-    "venue_name": null,
-    "venue_address": null
-   }
-  },
   "masters-of-in-house-agency-conference-2027": {
    "hash": "52468d71fd81b8a6",
    "lastmod": "2026-12-13",
@@ -1000,25 +981,6 @@
     "cme": true,
     "ai": false,
     "slug": "pri-med-southwest-2027",
-    "venue_name": null,
-    "venue_address": null
-   }
-  },
-  "ana-digital-and-social-conference-2027": {
-   "hash": "7cf60292c26024e0",
-   "lastmod": "2026-12-13",
-   "data": {
-    "id": "recYTOLSaM6y45zVk",
-    "title": "2027 ANA Digital & Social Conference",
-    "start_date": "2027-07-12",
-    "city": "Los Angeles",
-    "organizer": "ANA",
-    "industry": "Marketing",
-    "is_free": false,
-    "registration_url": "https://www.ana.net/conference/show/id/DSMC-JUL27",
-    "cme": false,
-    "ai": false,
-    "slug": "ana-digital-and-social-conference-2027",
     "venue_name": null,
     "venue_address": null
    }
