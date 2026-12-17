@@ -1426,12 +1426,12 @@
    }
   },
   "ana-advertising-financial-management-conference-2027": {
-   "hash": "d8ebc89714a789b1",
-   "lastmod": "2026-12-13",
+   "hash": "8d1b6327820ef04a",
+   "lastmod": "2026-12-17",
    "data": {
     "id": "recdbOPc1bIv74E2O",
     "title": "2027 ANA Advertising Financial Management Conference",
-    "description": "ANA Advertising Financial Management Conference is an industry conference from the ANA (Association of National Advertisers) held at Grand Hyatt Scottsdale, Scottsdale, with in-person and virtual registration.",
+    "description": "Through insights and real-world examples from leading brands and industry experts, the 2027 ANA Advertising Financial Management Conference will explore how strategic investment, agency partnerships, AI-powered operating models, operational excellence, and marketing accountability are redefining how organizations operate, compete, and grow.",
     "start_date": "2027-05-02",
     "end_date": "2027-05-05",
     "venue_name": "Grand Hyatt Scottsdale",
@@ -1505,6 +1505,45 @@
     "cme": false,
     "ai": true,
     "slug": "the-ai-summit-new-york-2027",
+    "venue_address": null
+   }
+  },
+  "nvidia-gtc-ai-conference-2027": {
+   "hash": "28ea518b08db2f7e",
+   "lastmod": "2026-12-17",
+   "data": {
+    "id": "recC8sJndL2Q20Du1",
+    "title": "NVIDIA GTC AI Conference 2027",
+    "description": "NVIDIA GTC AI Conference — a leading artificial intelligence conference in San Jose, for AI practitioners, engineers, leaders and investors.",
+    "start_date": "2027-01-15",
+    "venue_name": "San Jose McEnery Convention Center",
+    "city": "San Francisco",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.nvidia.com/gtc/",
+    "cme": false,
+    "ai": true,
+    "slug": "nvidia-gtc-ai-conference-2027",
+    "venue_address": null
+   }
+  },
+  "ethdenver-10-2027": {
+   "hash": "4196c600bfda537c",
+   "lastmod": "2026-12-17",
+   "data": {
+    "id": "recibgJ2nrMc61lmd",
+    "title": "ETHDenver 10",
+    "description": "ETHDenver 2027, the tenth edition of ETHDenver, the Ethereum festival and hackathon in Denver.",
+    "start_date": "2027-03-24",
+    "end_date": "2027-03-25",
+    "venue_name": "Colorado Convention Center",
+    "city": "Denver",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://ethdenver.com/",
+    "cme": false,
+    "ai": false,
+    "slug": "ethdenver-10-2027",
     "venue_address": null
    }
   }

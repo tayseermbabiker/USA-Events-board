@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T15:28:55.708Z",
+ "generated": "2026-12-17T07:04:25.233Z",
  "files": [
   "cme-conferences/index.html",
   "medical-conferences/index.html",
@@ -7,7 +7,7 @@
   "new-york/tech-events/index.html",
   "marketing-conferences/index.html",
   "ai-conferences/index.html",
-  "events/dermatology-and-family-medicine-2026/index.html",
+  "events/nvidia-gtc-ai-conference-2027/index.html",
   "events/the-financial-club-retreat-san-francisco-2027/index.html",
   "events/pri-med-south-2027/index.html",
   "events/fia-sifma-amg-asset-management-derivatives-forum-2027/index.html",
@@ -21,6 +21,7 @@
   "events/world-biosecurity-congress-and-expo-usa-2027/index.html",
   "events/instant-payments-summit-us-kinfos-2027/index.html",
   "events/agentic-automation-in-finance-summit-us-kinfos-2027/index.html",
+  "events/ethdenver-10-2027/index.html",
   "events/digital-asset-summit-nyc-blockworks-2027/index.html",
   "events/insurtech-spring-conference-2027/index.html",
   "events/sfe-digital-directions-2027/index.html",
@@ -80,6 +81,7 @@
   "events/advanced-therapies-usa-2027/index.html",
   "events/world-patient-safety-congress-americas-2027/index.html",
   "events/the-ai-summit-new-york-2027/index.html",
+  "events/dermatology-and-family-medicine-2026/index.html",
   "sitemap.xml"
  ]
 }
