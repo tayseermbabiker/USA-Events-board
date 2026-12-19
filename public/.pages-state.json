@@ -103,14 +103,14 @@
    }
   },
   "ai-engineer-world-s-fair-2027": {
-   "hash": "81b37d1bdf97591d",
-   "lastmod": "2026-12-13",
+   "hash": "d346740f01fd0528",
+   "lastmod": "2026-12-19",
    "data": {
     "id": "rec0vgABAqh9Mzvdk",
     "title": "AI Engineer World's Fair 2027",
     "description": "AI Engineer World's Fair — a leading artificial intelligence conference in San Francisco, for AI practitioners, engineers, leaders and investors.",
-    "start_date": "2027-02-17",
-    "end_date": "2027-02-19",
+    "start_date": "2027-06-29",
+    "end_date": "2027-07-01",
     "venue_name": "Moscone West",
     "city": "San Francisco",
     "industry": "Tech & AI",
@@ -1509,13 +1509,14 @@
    }
   },
   "nvidia-gtc-ai-conference-2027": {
-   "hash": "28ea518b08db2f7e",
-   "lastmod": "2026-12-17",
+   "hash": "c487fb45123e5ddf",
+   "lastmod": "2026-12-19",
    "data": {
     "id": "recC8sJndL2Q20Du1",
     "title": "NVIDIA GTC AI Conference 2027",
     "description": "NVIDIA GTC AI Conference — a leading artificial intelligence conference in San Jose, for AI practitioners, engineers, leaders and investors.",
-    "start_date": "2027-01-15",
+    "start_date": "2027-03-15",
+    "end_date": "2027-03-18",
     "venue_name": "San Jose McEnery Convention Center",
     "city": "San Francisco",
     "industry": "Tech & AI",
