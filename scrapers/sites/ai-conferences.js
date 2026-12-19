@@ -6,14 +6,14 @@ const logger = require('../utils/logger');
 // so new editions are picked up automatically. To add a conference, add a line here.
 const CONFERENCES = [
   { name: 'The AI Summit New York',              url: 'https://newyork.theaisummit.com/',        city: 'New York',      venue: 'Javits Center' },
-  { name: 'Ai4: Artificial Intelligence Conference', url: 'https://ai4.io/vegas/',               city: 'Las Vegas',     venue: 'MGM Grand' },
+  { name: 'Ai4: Artificial Intelligence Conference', url: 'https://ai4.io/vegas/',               city: 'Las Vegas',     venue: 'The Venetian' },
   { name: 'NVIDIA GTC AI Conference',            url: 'https://www.nvidia.com/gtc/',             city: 'San Jose',      venue: 'San Jose McEnery Convention Center' },
   { name: 'ODSC East AI Conference',             url: 'https://odsc.com/boston/',                city: 'Boston',        venue: 'Hynes Convention Center' },
   { name: 'ODSC West AI Conference',             url: 'https://odsc.com/california/',            city: 'San Francisco', venue: 'Hyatt Regency San Francisco Airport' },
   // Multi-event pages: `after`/`before` = text that must sit right after/before the date (30 chars)
   { name: 'AI Engineer World\'s Fair',           url: 'https://www.ai.engineer/',                city: 'San Francisco', venue: 'Moscone West', after: /^[\s,|-]*(SF\b|san francisco)/i },
   { name: 'The AI Conference',                   url: 'https://aiconference.com/',               city: 'San Francisco', venue: null },
-  { name: 'AI Infra Summit',                     url: 'https://ai-infra-summit.com/',            city: 'Santa Clara',   venue: 'Santa Clara Convention Center' },
+  { name: 'AI Infra Summit',                     url: 'https://ai-infra-summit.com/',            city: 'San Jose',      venue: 'San Jose McEnery Convention Center' },
   { name: 'NY Tech Week (AI & Tech)',            url: 'https://www.tech-week.com/',              city: 'New York',      venue: null, before: /\bNYC\b|new york/i },
 ];
 
@@ -59,36 +59,53 @@ class AiConferencesScraper extends BaseScraper {
 
     for (const conf of CONFERENCES) {
       try {
-        await this.page.goto(conf.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-        await this.page.waitForTimeout(2500);
-        reachable++;
-
-        const page = await this.page.evaluate(() => {
-          const ld = [];
-          for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
-            try {
-              const j = JSON.parse(s.textContent);
-              const walk = o => { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) return o.forEach(walk);
-                if (/Event/.test(o['@type'] || '') && o.startDate) ld.push({ start: o.startDate, end: o.endDate || null, name: o.name || null });
-                Object.values(o).forEach(walk); };
-              walk(j);
-            } catch { /* ignore */ }
+        // Retry with longer waits: some sites render dates late or return temporary server errors
+        let candidates = [];
+        let loaded = false;
+        let last = '';
+        for (const waitMs of [2500, 7000, 12000]) {
+          let status;
+          try {
+            const res = await this.page.goto(conf.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+            status = res ? res.status() : 0;
+          } catch (err) {
+            last = String(err.message).split('\n')[0];
+            continue;
           }
-          const meta = n => (document.querySelector(`meta[name="${n}"],meta[property="${n}"]`) || {}).content || '';
-          const heads = [...document.querySelectorAll('h1,h2,h3')].slice(0, 12).map(h => h.innerText).join(' | ');
-          return { ld, text: [document.title, meta('description'), meta('og:description'), meta('og:title'), heads, document.body.innerText.slice(0, 5000)].join(' \n ') };
-        });
+          await this.page.waitForTimeout(waitMs);
+          last = `HTTP ${status}, "${(await this.page.title()).slice(0, 60)}"`;
+          if (status >= 400) continue;
+          loaded = true;
 
-        const anchored = conf.before || conf.after;
-        const candidates = [
-          // on multi-event pages only trust dates anchored to the right label
-          ...(anchored ? [] : page.ld.map(x => ({ start: String(x.start).slice(0, 10), end: x.end ? String(x.end).slice(0, 10) : null }))),
-          ...findRanges(page.text).filter(c => !DEADLINE.test(c.before) && (!conf.before || conf.before.test(c.before)) && (!conf.after || conf.after.test(c.after))),
-        ].filter(c => /^\d{4}-\d{2}-\d{2}$/.test(c.start) && (c.end || c.start) >= today && c.start <= maxIso)
-         .sort((a, b) => a.start.localeCompare(b.start));
+          const page = await this.page.evaluate(() => {
+            const ld = [];
+            for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
+              try {
+                const j = JSON.parse(s.textContent);
+                const walk = o => { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) return o.forEach(walk);
+                  if (/Event/.test(o['@type'] || '') && o.startDate) ld.push({ start: o.startDate, end: o.endDate || null, name: o.name || null });
+                  Object.values(o).forEach(walk); };
+                walk(j);
+              } catch { /* ignore */ }
+            }
+            const meta = n => (document.querySelector(`meta[name="${n}"],meta[property="${n}"]`) || {}).content || '';
+            const heads = [...document.querySelectorAll('h1,h2,h3')].slice(0, 12).map(h => h.innerText).join(' | ');
+            return { ld, text: [document.title, meta('description'), meta('og:description'), meta('og:title'), heads, document.body.innerText.slice(0, 5000)].join(' \n ') };
+          });
+
+          const anchored = conf.before || conf.after;
+          candidates = [
+            // on multi-event pages only trust dates anchored to the right label
+            ...(anchored ? [] : page.ld.map(x => ({ start: String(x.start).slice(0, 10), end: x.end ? String(x.end).slice(0, 10) : null }))),
+            ...findRanges(page.text).filter(c => !DEADLINE.test(c.before) && (!conf.before || conf.before.test(c.before)) && (!conf.after || conf.after.test(c.after))),
+          ].filter(c => /^\d{4}-\d{2}-\d{2}$/.test(c.start) && (c.end || c.start) >= today && c.start <= maxIso)
+           .sort((a, b) => a.start.localeCompare(b.start));
+          if (candidates.length) break;
+        }
+        if (loaded) reachable++;
 
         if (!candidates.length) {
-          logger.info(this.name, `${conf.name}: no upcoming dates published yet`);
+          logger.info(this.name, `${conf.name}: ${loaded ? 'no upcoming dates found' : 'site did not load'} (${last})`);
           continue;
         }
         const { start, end } = candidates[0];
