@@ -11,7 +11,7 @@ const CONFERENCES = [
   { name: 'ODSC East AI Conference',             url: 'https://odsc.com/boston/',                city: 'Boston',        venue: 'Hynes Convention Center' },
   { name: 'ODSC West AI Conference',             url: 'https://odsc.com/california/',            city: 'San Francisco', venue: 'Hyatt Regency San Francisco Airport' },
   // Multi-event pages: `after`/`before` = text that must sit right after/before the date (30 chars)
-  { name: 'AI Engineer World\'s Fair',           url: 'https://www.ai.engineer/',                city: 'San Francisco', venue: 'Moscone West', after: /\bSF\b|world.?s fair|san francisco/i },
+  { name: 'AI Engineer World\'s Fair',           url: 'https://www.ai.engineer/',                city: 'San Francisco', venue: 'Moscone West', after: /^[\s,|-]*(SF\b|san francisco)/i },
   { name: 'The AI Conference',                   url: 'https://aiconference.com/',               city: 'San Francisco', venue: null },
   { name: 'AI Infra Summit',                     url: 'https://ai-infra-summit.com/',            city: 'Santa Clara',   venue: 'Santa Clara Convention Center' },
   { name: 'NY Tech Week (AI & Tech)',            url: 'https://www.tech-week.com/',              city: 'New York',      venue: null, before: /\bNYC\b|new york/i },
@@ -21,6 +21,9 @@ const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7,
 const MON = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
 const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const mi = s => MONTHS[String(s).slice(0, 4).toLowerCase().replace(/t$/, '')] ?? MONTHS[String(s).slice(0, 3).toLowerCase()];
+
+// "Register by January 15, 2027" is a ticket deadline, not the event date
+const DEADLINE = /\b(by|until|till|before|through|ends?|ending|expires?|closes?|deadline)(\s+(on|is))?\s*:?\s*$/i;
 
 // All date ranges in a text: "June 3-5, 2027", "June 30 – July 2, 2027", "3–5 June 2027", "Sept. 8, 2027"
 function findRanges(text) {
@@ -80,7 +83,7 @@ class AiConferencesScraper extends BaseScraper {
         const candidates = [
           // on multi-event pages only trust dates anchored to the right label
           ...(anchored ? [] : page.ld.map(x => ({ start: String(x.start).slice(0, 10), end: x.end ? String(x.end).slice(0, 10) : null }))),
-          ...findRanges(page.text).filter(c => (!conf.before || conf.before.test(c.before)) && (!conf.after || conf.after.test(c.after))),
+          ...findRanges(page.text).filter(c => !DEADLINE.test(c.before) && (!conf.before || conf.before.test(c.before)) && (!conf.after || conf.after.test(c.after))),
         ].filter(c => /^\d{4}-\d{2}-\d{2}$/.test(c.start) && (c.end || c.start) >= today && c.start <= maxIso)
          .sort((a, b) => a.start.localeCompare(b.start));
 
