@@ -8,7 +8,7 @@ const CONFERENCES = [
   { name: 'The AI Summit New York',              url: 'https://newyork.theaisummit.com/',        city: 'New York',      venue: 'Javits Center' },
   { name: 'Ai4: Artificial Intelligence Conference', url: 'https://ai4.io/vegas/',               city: 'Las Vegas',     venue: 'The Venetian' },
   { name: 'NVIDIA GTC AI Conference',            url: 'https://www.nvidia.com/gtc/',             city: 'San Jose',      venue: 'San Jose McEnery Convention Center' },
-  { name: 'ODSC East AI Conference',             url: 'https://odsc.com/boston/',                city: 'Boston',        venue: 'Hynes Convention Center' },
+  { name: 'ODSC East AI Conference',             url: 'https://odsc.com/boston/',                city: 'Boston',        venue: 'Boston Convention and Exhibition Center' },
   { name: 'ODSC West AI Conference',             url: 'https://odsc.com/california/',            city: 'San Francisco', venue: 'Hyatt Regency San Francisco Airport' },
   // Multi-event pages: `after`/`before` = text that must sit right after/before the date (30 chars)
   { name: 'AI Engineer World\'s Fair',           url: 'https://www.ai.engineer/',                city: 'San Francisco', venue: 'Moscone West', after: /^[\s,|-]*(SF\b|san francisco)/i },
