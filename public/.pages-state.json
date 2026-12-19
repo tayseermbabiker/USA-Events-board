@@ -1547,6 +1547,46 @@
     "slug": "ethdenver-10-2027",
     "venue_address": null
    }
+  },
+  "odsc-east-ai-conference-2027": {
+   "hash": "41aaf44f1d317eab",
+   "lastmod": "2026-12-19",
+   "data": {
+    "id": "rec0zMeFLrh7jCOk2",
+    "title": "ODSC East AI Conference 2027",
+    "description": "ODSC East AI Conference — a leading artificial intelligence conference in Boston, for AI practitioners, engineers, leaders and investors.",
+    "start_date": "2027-05-10",
+    "end_date": "2027-05-12",
+    "venue_name": "Boston Convention and Exhibition Center",
+    "venue_address": "415 Summer Street, Boston, MA 02210",
+    "city": "Boston",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://odsc.ai/east/",
+    "cme": false,
+    "ai": true,
+    "slug": "odsc-east-ai-conference-2027"
+   }
+  },
+  "ny-tech-week-ai-and-tech-2027": {
+   "hash": "86f2b2e8ff92a456",
+   "lastmod": "2026-12-19",
+   "data": {
+    "id": "recPWeWxo5BuqTk3S",
+    "title": "NY Tech Week (AI & Tech) 2027",
+    "description": "NY Tech Week — a week of AI and tech events across New York City, bringing together founders, funds and companies.",
+    "start_date": "2027-06-07",
+    "end_date": "2027-06-13",
+    "city": "New York",
+    "industry": "Tech & AI",
+    "is_free": false,
+    "registration_url": "https://www.tech-week.com/",
+    "cme": false,
+    "ai": true,
+    "slug": "ny-tech-week-ai-and-tech-2027",
+    "venue_name": null,
+    "venue_address": null
+   }
   }
  }
 }
