@@ -1027,15 +1027,15 @@
    }
   },
   "ai4-artificial-intelligence-conference-2027": {
-   "hash": "1415ef1e50921581",
-   "lastmod": "2026-12-13",
+   "hash": "b25832897f619467",
+   "lastmod": "2026-12-19",
    "data": {
     "id": "recqcgTpMl9vvPM9o",
     "title": "Ai4: Artificial Intelligence Conference 2027",
     "description": "Ai4: Artificial Intelligence Conference — a leading artificial intelligence conference in Las Vegas, for AI practitioners, engineers, leaders and investors.",
     "start_date": "2027-08-02",
     "end_date": "2027-08-05",
-    "venue_name": "MGM Grand",
+    "venue_name": "The Venetian",
     "city": "Las Vegas",
     "industry": "Tech & AI",
     "is_free": false,
@@ -1089,16 +1089,16 @@
    }
   },
   "ai-infra-summit-2027": {
-   "hash": "7ddde54f7bc5b2d3",
-   "lastmod": "2026-12-13",
+   "hash": "cff769c2fcedae4e",
+   "lastmod": "2026-12-19",
    "data": {
     "id": "recRf8nbqs6Uhe2Y9",
     "title": "AI Infra Summit 2027",
-    "description": "AI Infra Summit — a leading artificial intelligence conference in Santa Clara, for AI practitioners, engineers, leaders and investors.",
+    "description": "AI Infra Summit — a leading artificial intelligence conference in San Jose, for AI practitioners, engineers, leaders and investors.",
     "start_date": "2027-08-30",
     "end_date": "2027-09-02",
-    "venue_name": "Santa Clara Convention Center",
-    "city": "Santa Clara",
+    "venue_name": "San Jose McEnery Convention Center",
+    "city": "San Francisco",
     "industry": "Tech & AI",
     "is_free": false,
     "registration_url": "https://ai-infra-summit.com/",
