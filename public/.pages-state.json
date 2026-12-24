@@ -761,12 +761,12 @@
    }
   },
   "ana-brand-masters-conference-2027": {
-   "hash": "e2d2d4440f619add",
-   "lastmod": "2026-12-13",
+   "hash": "828fd54395a3d06b",
+   "lastmod": "2026-12-24",
    "data": {
     "id": "rec9i7OwCk9CyN01E",
     "title": "2027 ANA Brand Masters Conference",
-    "description": "ANA Brand Masters Conference is an industry conference from the ANA (Association of National Advertisers) held at Manchester Grand Hyatt San Diego, San Diego, with in-person and virtual registration.",
+    "description": "At the 2027 ANA Brand Masters | ARCHITECTS Conference, some of the world's most accomplished CMOs and brand leaders will take us inside the strategies, decisions and operating disciplines that drive extraordinary brand and business performance.",
     "start_date": "2027-05-17",
     "end_date": "2027-05-19",
     "venue_name": "Manchester Grand Hyatt San Diego",
@@ -965,12 +965,12 @@
    }
   },
   "pri-med-southwest-2027": {
-   "hash": "ee3e8f5faf4daa37",
-   "lastmod": "2026-12-13",
+   "hash": "bec640ec68427ed9",
+   "lastmod": "2026-12-24",
    "data": {
     "id": "recHH5KJveVzaUAR1",
     "title": "Pri-Med Southwest",
-    "description": "Primary care CME/CE conference. Earn up to 18.50 CME/CE Credits.",
+    "description": "Primary care CME/CE conference. Earn up to 23.00 CME/CE Credits.",
     "start_date": "2027-06-28",
     "end_date": "2027-06-30",
     "city": "Houston",
@@ -1426,16 +1426,13 @@
    }
   },
   "ana-advertising-financial-management-conference-2027": {
-   "hash": "8d1b6327820ef04a",
-   "lastmod": "2026-12-17",
+   "hash": "b5511e8a40658d7f",
+   "lastmod": "2026-12-24",
    "data": {
     "id": "recdbOPc1bIv74E2O",
     "title": "2027 ANA Advertising Financial Management Conference",
-    "description": "Through insights and real-world examples from leading brands and industry experts, the 2027 ANA Advertising Financial Management Conference will explore how strategic investment, agency partnerships, AI-powered operating models, operational excellence, and marketing accountability are redefining how organizations operate, compete, and grow.",
+    "description": "The 2027 ANA Advertising Financial Management Conference brings together the leaders moving beyond cost management and isolated efficiency initiatives to build integrated marketing systems that connect people, processes, technology, and investment around a shared objective: creating greater value for customers, brands, and the enterprise.",
     "start_date": "2027-05-02",
-    "end_date": "2027-05-05",
-    "venue_name": "Grand Hyatt Scottsdale",
-    "venue_address": "7500 E. Doubletree Ranch Rd, Scottsdale, AZ 85258",
     "city": "Scottsdale",
     "organizer": "ANA",
     "industry": "Marketing",
@@ -1443,7 +1440,9 @@
     "registration_url": "https://www.ana.net/conference/show/id/AFM-MAY27",
     "cme": false,
     "ai": false,
-    "slug": "ana-advertising-financial-management-conference-2027"
+    "slug": "ana-advertising-financial-management-conference-2027",
+    "venue_name": null,
+    "venue_address": null
    }
   },
   "ana-masters-of-marketing-conference-2027": {
